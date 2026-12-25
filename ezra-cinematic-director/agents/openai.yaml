@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ezra 私人导演"
+  short_description: "从原著审题、角色与分镜设计到程序化制片、逐章审片及发布交付"
+  default_prompt: "用 $ezra-cinematic-director 审题，给我三种叙事方向和推荐版开幕，先停在文字草案。"

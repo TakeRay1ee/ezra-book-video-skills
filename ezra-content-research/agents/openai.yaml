@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ezra · 选题与内容研究"
+  short_description: "按选题查证作品与受众分歧，或独立维护博主和作品研究库"
+  default_prompt: "用 $ezra-content-research 围绕我的选题查找依据与反例，分清原始资料、评论和创作启发，交付一份可追溯的研究单。"
