@@ -1,18 +1,18 @@
 {
   "schema_version": 2,
-  "version": "试绘 03",
-  "art_direction": "海岸小城的来信 · 暮色绘本",
+  "version": "彩色版画 01",
+  "art_direction": "潮汐来信 · 临海花窗",
   "reference": "原创虚构，未使用外部参考",
   "assets": [
     {
       "id": "character",
       "file": "character.mjs",
-      "sha256": "7becd324fe95e52e6845eaa631fce5a1ff819158f5f893ebbeeea4296eed1b19"
+      "sha256": "46ee981749d712cdb8502056f8241cd89e6480aca168883c4c3477f2efc65a3f"
     },
     {
       "id": "wardrobe",
       "file": "wardrobe.mjs",
-      "sha256": "ee0167dabf27424cdfb16f10fc623931468a4b58736eacdc99ba3d94eef86412"
+      "sha256": "87b5894c5e82256b3a30be2dbbceff30fdc5c66383c91414918ca40a8477c191"
     },
     {
       "id": "scenes",
@@ -32,302 +32,223 @@
     {
       "id": "captions",
       "file": "captions.mjs",
-      "sha256": "6f2a4abd00af1a989ae62cea77b1e9b0ea486ac374eb050b6ca374945cdefb1b"
+      "sha256": "c53e0ee9ae8abc93eb6073a75ebc23e29fbceee82cba0cdff003fb8bea49380c"
     },
     {
       "id": "renderer",
       "file": "film.js",
-      "sha256": "a217db4a781884136425741bc44cd0e1266e3516dc3475b626a44632ee6035bf"
+      "sha256": "2e3bc21ea5f33054c8f95ae6c48acd176d8aa84556ae076580993f35987a5fb8"
+    },
+    {
+      "id": "anatomy",
+      "file": "anatomy.mjs",
+      "sha256": "af99952e5d4d06662fa342cbe9d6211f78d28399298dee384da518e55abbec8c"
+    },
+    {
+      "id": "painterly",
+      "file": "painterly.mjs",
+      "sha256": "87d0a9ab82afae978b7370825a5ebb8be0f072feeb102cf3c2dcd3c85a7defb1"
+    },
+    {
+      "id": "fusion",
+      "file": "../ink-wash/fusion.mjs",
+      "sha256": "9900de0d6cb27f2df1cd4b6d24ccff196b4990ffb925a756ec62025d1f11da42"
+    },
+    {
+      "id": "transitions",
+      "file": "transitions.mjs",
+      "sha256": "1ed630128bb2acca776f57a4948bf21b52556f28d1c574a36bb960e00fd46309"
+    },
+    {
+      "id": "workbench",
+      "file": "workbench.mjs",
+      "sha256": "04a1cd1e88d9cca0256dfc6185bdeed806028591e71f4ffb28b287152219e4c8"
+    },
+    {
+      "id": "coast",
+      "file": "coast.mjs",
+      "sha256": "12c1dfee24e192c57195b2d753bbeb67d08b08ae5bcd94aef005c03c05ef0f16"
     }
   ],
-  "characters": [
-    {
-      "id": "C1",
-      "identity": "寄信人",
-      "face_profile": "圆润下颌",
-      "body_profile": "窄肩微倾",
-      "hair_family": "侧分低髻",
-      "asset": "character"
-    },
-    {
-      "id": "C2",
-      "identity": "荷官",
-      "face_profile": "长侧面",
-      "body_profile": "宽肩",
-      "hair_family": "短发蓄须",
-      "asset": "character"
-    }
-  ],
-  "costumes": [
-    {
-      "id": "W1",
-      "character": "C1",
-      "scene": "S1",
-      "main": "#963a4a",
-      "accent": "#eac38c",
-      "style": "cloak",
-      "cut": "系扣披肩",
-      "material": "毛呢",
-      "asset": "wardrobe"
-    },
-    {
-      "id": "W2",
-      "character": "C1",
-      "scene": "S2",
-      "main": "#475687",
-      "accent": "#f1d5a7",
-      "style": "silk",
-      "cut": "高领褶袖",
-      "material": "丝绸",
-      "asset": "wardrobe"
-    },
-    {
-      "id": "W3",
-      "character": "C1",
-      "scene": "S3",
-      "main": "#a34f3e",
-      "accent": "#f9e6b7",
-      "style": "jacket",
-      "cut": "翻领短外套",
-      "material": "亚麻",
-      "asset": "wardrobe"
-    },
-    {
-      "id": "W4",
-      "character": "C1",
-      "scene": "S4",
-      "main": "#16706c",
-      "accent": "#eabc87",
-      "style": "velvet",
-      "cut": "露肩礼裙",
-      "material": "丝绒",
-      "asset": "wardrobe"
-    },
-    {
-      "id": "W5",
-      "character": "C2",
-      "scene": "S4",
-      "main": "#201e30",
-      "accent": "#e1caa4",
-      "style": "uniform",
-      "cut": "礼服马甲",
-      "material": "细呢",
-      "asset": "wardrobe"
-    }
-  ],
+  "characters": [],
+  "costumes": [],
   "scenes": [
     {
       "id": "S1",
-      "set": "rain",
+      "set": "port",
       "palette": [
-        "#142632",
-        "#375568",
-        "#8a9da6",
-        "#f7c37b"
+        "#fb87b3",
+        "#ffcb3e",
+        "#203dcd",
+        "#087b96"
       ],
-      "light": "拱廊暖灯与雨后反光",
+      "light": "逆光与水面金光",
       "details": [
-        "湿石板",
-        "长椅木纹",
-        "铁栏"
+        "海港屋顶",
+        "栏台",
+        "信封"
       ],
       "layers": [
         "S1-far",
         "S1-mid",
         "S1-near"
       ],
-      "asset": "scenes"
+      "asset": "coast"
     },
     {
       "id": "S2",
-      "set": "room",
+      "set": "desk",
       "palette": [
-        "#422632",
-        "#8c5040",
-        "#d29664",
-        "#e7b573"
+        "#111945",
+        "#ff493b",
+        "#fff4d3",
+        "#203dcd"
       ],
-      "light": "梳妆镜侧窗光",
+      "light": "拱窗与室内阴影",
       "details": [
-        "雕饰镜框",
-        "木屉",
-        "香水瓶"
+        "花瓶",
+        "窗帘",
+        "折痕"
       ],
       "layers": [
         "S2-far",
         "S2-mid",
         "S2-near"
       ],
-      "asset": "scenes"
+      "asset": "coast"
     },
     {
       "id": "S3",
-      "set": "bay",
+      "set": "wake",
       "palette": [
-        "#25474b",
-        "#65969a",
-        "#d4daba",
-        "#f4daa2"
+        "#203dcd",
+        "#ff493b",
+        "#54dab8",
+        "#111945"
       ],
-      "light": "多云天光",
+      "light": "落日与尾浪",
       "details": [
-        "花枝",
         "帆船",
-        "石柱"
+        "尾浪",
+        "岸边"
       ],
       "layers": [
         "S3-far",
         "S3-mid",
         "S3-near"
       ],
-      "asset": "scenes"
+      "asset": "coast"
     },
     {
       "id": "S4",
-      "set": "salon",
+      "set": "paper",
       "palette": [
-        "#281c31",
-        "#62324a",
-        "#b96657",
-        "#e9bb7a"
+        "#fb87b3",
+        "#203dcd",
+        "#ff493b",
+        "#111945"
       ],
-      "light": "黄铜枝灯",
+      "light": "散射光照出蜡封",
       "details": [
-        "铜灯",
-        "绒帘",
-        "筹码"
+        "印蜡",
+        "纸页",
+        "桌布"
       ],
       "layers": [
         "S4-far",
         "S4-mid",
         "S4-near"
       ],
-      "asset": "scenes"
+      "asset": "coast"
     }
   ],
   "shots": [
     {
       "id": "SH1",
       "scene": "S1",
-      "costumes": [
-        "W1"
-      ],
+      "costumes": [],
       "shot_size": "wide",
-      "pose": [
-        280,
-        108,
-        1.01
-      ],
       "props": [
         "letter"
       ],
-      "protect": [
-        "face",
-        "hands",
-        "letter"
-      ],
+      "protect": [],
       "keys": [
         35,
         75,
         137
       ],
-      "layout": "lower-left"
+      "layout": "海岸台面"
     },
     {
       "id": "SH2",
       "scene": "S2",
-      "costumes": [
-        "W2"
-      ],
-      "shot_size": "close",
-      "pose": [
-        208,
-        150,
-        1.72
-      ],
+      "costumes": [],
+      "shot_size": "medium",
       "props": [
         "letter"
       ],
-      "protect": [
-        "face",
-        "hands",
-        "letter"
-      ],
+      "protect": [],
       "keys": [
         185,
         225,
         287
       ],
-      "layout": "title-right"
+      "layout": "拱窗前景"
     },
     {
       "id": "SH3",
       "scene": "S3",
-      "costumes": [
-        "W3"
-      ],
+      "costumes": [],
       "shot_size": "wide",
-      "pose": [
-        568,
-        96,
-        1.03
-      ],
       "props": [
         "letter"
       ],
-      "protect": [
-        "face",
-        "hands",
-        "letter"
-      ],
+      "protect": [],
       "keys": [
         335,
         375,
         437
       ],
-      "layout": "lower-left"
+      "layout": "航迹向右"
     },
     {
       "id": "SH4",
       "scene": "S4",
-      "costumes": [
-        "W4",
-        "W5"
-      ],
-      "shot_size": "medium",
-      "pose": [
-        275,
-        136,
-        1.71
-      ],
+      "costumes": [],
+      "shot_size": "close",
       "props": [
         "letter"
       ],
-      "protect": [
-        "face",
-        "hands",
-        "letter",
-        "C2.face"
-      ],
+      "protect": [],
       "keys": [
         485,
         525,
         587
       ],
-      "poses": [
-        [
-          258,
-          136,
-          1.71
-        ],
-        [
-          666,
-          222,
-          0.92
-        ]
-      ],
-      "layout": "lower-right"
+      "layout": "俯视拆信"
     }
   ],
-  "project_id": "letter-demo"
+  "project_id": "letter-demo",
+  "visualStyle": {
+    "painterly": false,
+    "medium": "彩纸剪贴与丝网套色",
+    "identity": "朱红蜡封和蓝色潮纹",
+    "depth": "剪影花丛遮住窗框，帆与岸线错层",
+    "lighting": "海面反光、阳光与窗内阴影",
+    "materials": [
+      "纸纤维",
+      "印色",
+      "波纹",
+      "蜡封"
+    ],
+    "negative": [
+      "写实五官",
+      "塑料光泽",
+      "全画面均匀颗粒",
+      "每帧随机纹理",
+      "跨场同色同衣装无依据",
+      "无叙事意象的转场"
+    ]
+  },
+  "transitions": []
 }

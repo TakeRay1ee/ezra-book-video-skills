@@ -1,3 +1,4 @@
+import { fabric, contour } from './painterly.mjs'
 import { tools, tint } from './materials.mjs'
 export function outfit(c, w, breathe) {
   const { path, linear, oval, line } = tools(c),
@@ -9,8 +10,9 @@ export function outfit(c, w, breathe) {
     lapel = w.style === 'jacket',
     gala = w.style === 'velvet'
   const wool = linear(-44, 64, 44, 56, dark, col, tint(col, satin ? 51 : 25), col, dark)
+  const cloth=(d,fill)=>{path(d,fill);const shape=new Path2D(d);fabric(c,shape,w.style);contour(c,shape,.58)}
   // Skirt panels open out from the waist. The folds return to different seam points.
-  path(
+  cloth(
     'M-30 152 Q-47 174 -51 212 Q-61 269 -96 349 Q-55 374 63 353 Q45 296 35 208 Q35 174 21 155Z',
     linear(-72, 0, 45, 0, dark, col, dark, col, tint(col, 26), col, dark),
   )
@@ -32,7 +34,7 @@ export function outfit(c, w, breathe) {
       j % 2 ? '#160f212c' : '#ffedd019',
     )
   }
-  path(
+  cloth(
     'M-19 55 Q-50 65 -39 98 L-26 149 Q-34 157 -34 167 Q-4 176 26 159 Q20 148 24 134 C26 120 45 104 36 91 L20 62Z',
     wool,
   )
@@ -63,7 +65,7 @@ export function outfit(c, w, breathe) {
   path('M-30 148 Q-5 154 22 143 L22 153 Q-12 164 -32 157Z', dark)
   path('M-30 149 Q-5 155 22 144', null, trim, 1.3)
   if (cape) {
-    path(
+    cloth(
       'M-2 58 Q-42 38 -54 75 C-69 128 -66 194 -97 235 Q-73 251 -36 244 Q-12 117 2 81 L28 78Z',
       linear(-85, 120, -21, 133, dark, col, tint(col, 22), dark, col),
     )

@@ -25,13 +25,13 @@ def run(*args):
 
 class Contract(unittest.TestCase):
     def setUp(self):
-        self.v = load(START / "visual-plan.json")
+        self.v = load(START / "figurative-plan.json")
         self.t = load(START / "timeline.json")
 
     def test_old_srt_opening_and_layout(self):
         t = self.t
         old = derive(t)
-        self.assertIn(b"00:00:05,000 --> 00:00:07,900", old)
+        self.assertIn(b"00:00:05,000 --> 00:00:09,000", old)
         for r in t["lines"]:
             r.pop("layout")
         del t["opening"]["center"], t["opening"]["badge"]
@@ -75,6 +75,22 @@ class Contract(unittest.TestCase):
             art = copy.deepcopy(self.v)
             art[group][0][k] = v
             self.assertRaises(ValueError, validate, art, self.t, START)
+
+    def test_art_transition_config_and_legacy(self):
+        validate(self.v, self.t, START)
+        for k,v in [("from","SH1"),("to","SH2"),("kind","zoom"),("frames",0),("palette",["#000000"]),("origin",[1.1,0])]:
+            p = copy.deepcopy(self.v)
+            p["transitions"][0][k] = v
+            self.assertRaises(ValueError, validate, p, self.t, START)
+        p = copy.deepcopy(self.v)
+        p["transitions"][0].update({"from":"SH1","to":"SH2"})
+        self.assertRaises(ValueError, validate, p, self.t, START)
+        p = copy.deepcopy(self.v)
+        p["visualStyle"]["negative"]=[]
+        self.assertRaises(ValueError, validate, p, self.t, START)
+        self.v.pop("transitions")
+        self.v.pop("visualStyle")
+        validate(self.v, self.t, START)
 
     def test_repetition_is_warning(self):
         for i in (1, 2):
@@ -479,6 +495,16 @@ class Gate(unittest.TestCase):
                 短片依据="四秒合成短片",
                 用户确认=decision(scope, r["sha256"]),
             )
+            if scope in ("样片","整片"):
+                folder=root/"garden"
+                run(sys.executable,D.parent/"motion-showreel/scripts/cinema_review.py",self.base/"fixture.mp4",
+                    self.base/"timeline.json",folder,"--audio","none","--size","320x180")
+                review=load(folder/"review.json")
+                review.update(reviewer="fixture",normal_speed="合成测试记录",small_screen="小屏测试记录",preview_export="版本测试记录")
+                for item in review["shots"]:
+                    item.update(story="合成测试信息",art="合成测试画面",motion_cut="合成测试接缝",status="PASS")
+                (folder/"review.json").write_text(json.dumps(review))
+                r["Garden复核sha256"]=digest(folder/"review.json")
             d["记录"].append(r)
             if scope == "样片":
                 d["正式制作授权"] = decision("正式制作", r["sha256"])

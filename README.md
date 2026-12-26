@@ -1,34 +1,33 @@
-# Ezra 书籍解释视频 Skills
+# Ezra 导演 · 程序化影像制作
 
-两个自制 skill，配合制作无口播的文学/书籍解释视频（屏幕文字即解说，程序化绘制，禁用 AI 生图，成片直接交付 MP4）。
+本仓只负责把确认稿拍出来。立项、选题、研究、屏幕文案、分场剧本、文字分镜和改稿已迁到 [Ezra 编剧 · Muse](https://github.com/TakeRay1ee/ezra-screenwriting)。原仓库地址保留，旧版本可从 Git 历史取回。
 
-## 两个 skill
+## 原来的用法
 
-- **ezra-content-research**（研究）：选题研究、原著事实核对、证据卡（两证一反/替代解释/责任边界）、读者样本（豆瓣双层采样）、视觉证据交接（建筑/服饰发型/物件/光源色温，标注原著明文/同期实物/合理推断）。
-- **ezra-cinematic-director**（导演）：审题（短题/简介/封面/三种拍法）、无五官人物设计、钢笔水彩与电影光影、逐场服装和分层构图、画面丰富度与动作密度、字幕与动态排版（禁黑底框、重点变色）、质量验收量化闸门、逐章制作与 MP4 交付。
+只给书名或选题，入口识别为文案任务，转到编剧技能。已给 Muse 确认稿或旧项目时，直接做镜头、画面和验工。两个环境分开时传一份 [Markdown 或 JSON 交接件](ezra-cinematic-director/references/交接协议.md)。路径解析器不会控制 Muse 或发送资料。确认不等于发布授权。
 
-## 人物与画风定稿
+## 安装与使用
 
-![窗前来信定稿](ezra-cinematic-director/assets/ink-wash/reference.jpg)
+保持三个目录同级。已安装完整 Garden 时，保留其原功能和依赖，仅合入这里的 cinema_review.py 及 references/ezra-cinema.md，并让 Ezra 任务按导演入口路由。没有完整 Garden 时使用所附运行子集。
 
-后续书籍解说沿用《窗前来信》比例修订版。人物不画五官，动作依靠头颈、肩线、手势与物件交代。钢笔线条取自 06，水彩肌理取自 01，电影光影取自 10。详见[人物视觉圣经](ezra-cinematic-director/references/19-人物视觉圣经.md)及[原尺寸定稿](ezra-cinematic-director/assets/ink-wash/approved.png)。
+- [导演](ezra-cinematic-director/SKILL.md)负责技术镜头、美术、摄影、排字、动作、样片、逐章渲染、验收和交付。书籍第 9 和 10 秒全屏题名，11 秒归至右上。允许无人物、现代艺术、纯环境等[画风](ezra-cinematic-director/references/25-画风选用与动态试色.md)。
+- [神话导演](ezra-mythology-horror/SKILL.md)负责神话微恐怖的制作，自由开场。文案与标题批准由上游记录，风格帧由导演送审。
+- [Garden 工具](motion-showreel/references/ezra-cinema.md)提供网页渲染、技术核验和逐镜取证。技术通过不能代替实际看片，默认待审。程序化绘制、无口播、禁用 AI 生图。
 
-### 复现定稿
+## 快速验证
 
-用 Node.js 和 npm 在示例目录安装锁定的依赖。测试会比较重绘帧和定稿，检查动作变化与重复渲染的一致性。静帧生成在 preview.png。最后一行可选，需要 FFmpeg，输出 5 秒无字静音预览。
+需要 Python 3.11+、Node.js 20+、npm、FFmpeg 和 FFprobe。安装依赖和 Chromium 仅在本机需要时执行。
 
 ```sh
-cd ezra-cinematic-director/assets/ink-wash
-npm ci
-npm test
-npm run preview
-node render.mjs --film | ffmpeg -f rawvideo -pix_fmt rgba -s 1920x1080 -r 30 -i - -an -c:v libx264 -pix_fmt yuv420p -movflags faststart preview.mp4
+(cd motion-showreel/scripts && npm ci && npx playwright install chromium)
+python3 -B -m unittest discover -s ezra-cinematic-director/tests
+python3 -B ezra-cinematic-director/scripts/handoff.py ezra-cinematic-director/assets/handoff.example.json
+(cd ezra-cinematic-director/assets/starter && npm ci && node build.mjs)
+node motion-showreel/scripts/render.mjs ezra-cinematic-director/assets/starter/preview.html --size 1920x1080 --determinism
 ```
 
-## 流程（0–10）
+要单独运行视觉核心测试，先在 ezra-cinematic-director/assets/ink-wash 运行 npm ci，再从仓库根执行 node ezra-cinematic-director/tests/test_visual_core.mjs。完整步骤见[工程说明](ezra-cinematic-director/references/17-工程与校验.md)。
 
-0 用户原话（只给书名/选题即可）→ 1 研究单 → 2 证据卡 → 3 读者样本 → 4 审题单（用户选拍法）→ 5 审题复核 → 6 选题卡与时长决策 → 7 屏幕文案（先确认全文，不先排时间码）→ 8 人话改稿（输出 diff）→ 9 形式+语义双检查冻结 → 10 分镜、样片确认、逐章制作、导出 MP4。
+## 来源
 
-硬规则：开幕十秒绝对（0–5 秒动作交代关系，约 5 秒中心短句，6.8–7.3 秒大书名，10 秒正文首句）；总时长 3–7 分钟，默认 4–5 分钟；简洁的是造型语言，不是画面内容。
-
-链路与冲突仲裁见 `ezra-cinematic-director/references/18-书籍解释视频工作流.md`。
+附带 [Garden motion-showreel](https://github.com/ConardLi/garden-skills/tree/main/skills/motion-showreel) 的渲染、技术检查和相关参考子集，保留 [MIT 许可](motion-showreel/LICENSE)。本项目增加逐镜审查、样片与成片版本核对以及内容交接检查。未包含用户工程、私人研究库、素材库或真实批准记录。

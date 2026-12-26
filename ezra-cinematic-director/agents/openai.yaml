@@ -1,4 +1,4 @@
 interface:
-  display_name: "Ezra 私人导演"
-  short_description: "从原著审题、角色与分镜设计到程序化制片、逐章审片及发布交付"
-  default_prompt: "用 $ezra-cinematic-director 审题，给我三种叙事方向和推荐版开幕，先停在文字草案。"
+  display_name: "Ezra 导演 · 生成与验工"
+  short_description: "承接冻结文案与文字分镜，决定画面怎么拍并完成渲染、审片和交付"
+  default_prompt: "使用 $ezra-cinematic-director 从已确认稿接续制作，文字任务交给编剧。"

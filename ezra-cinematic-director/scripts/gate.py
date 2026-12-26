@@ -97,13 +97,27 @@ def inspect(row, base, confirm, mode, spec):
             m["audio"] and m["rms_dbfs"] and max(m["rms_dbfs"]) >= -60, "约定音轨未测"
         )
     if scope == "开幕":
-        require(m["frames"] == 10 * m["fps"], "开幕必须正好十秒")
+        require(m["frames"] > 11 * m["fps"], "开幕缺11秒落角实帧")
     require(
         type(m["warnings"]) is list
         and len(m["warnings"]) == len(row["警告复核"])
         and all(note(x) for x in row["警告复核"]),
         "警告未逐条复核",
     )
+    if scope in ("开幕","样片","整片"):
+        from importlib.util import spec_from_file_location, module_from_spec
+        path=Path(__file__).resolve().parents[2]/"motion-showreel/scripts/cinema_review.py"
+        require(path.is_file(),"缺少 Garden 逐镜验收工具")
+        loader=spec_from_file_location("cinema_review",path)
+        cinema=module_from_spec(loader)
+        loader.loader.exec_module(cinema)
+        folder=root/"garden"
+        require((folder/"review.json").is_file() and digest(folder/"review.json")==row.get("Garden复核sha256"),"Garden 复核未绑定或已变")
+        master=root/load(root/"visual-review.json")["inputs"]["timeline"]["file"]
+        receipt=cinema.verify(folder,h,digest(master))
+        clock=cinema.read(master)
+        require(receipt["count"]==m["frames"] and receipt["start"]==0 and
+                receipt["shots"]==cinema.samples(clock,0,m["frames"]),"Garden 取证范围不符")
     ev = m["evidence"]
     for pat in (r"overview\.jpg", r"motion-\d+\.jpg", r"frame-\d+\.png"):
         require(any(re.fullmatch(pat, k) for k in ev), "缺少抽帧证据")
@@ -146,6 +160,15 @@ def inspect(row, base, confirm, mode, spec):
                 )
         return None
     require(type(row["书籍"]) is bool, "缺题材标记")
+    if spec.get("handoff") or spec.get("handoff_sha256"):
+        from handoff import validate
+        doc=load(base/spec["handoff"])
+        inputs=load(root/"visual-review.json")["inputs"]
+        clock=load(root/inputs["timeline"]["file"])
+        require(doc["project_id"]==row["作品ID"] and doc["series"]=="book","交接项目或系列不符")
+        require(validate(doc,True,clock)==spec["handoff_sha256"],"冻结交接版本不符")
+    elif row.get("书籍") and scope in ("样片","整片","C01","开幕"):
+        require(note(spec.get("旧稿依据","")), "需已确认交接件或原工程锁稿依据")
     actor = check_art(root, row, m, mode, note)
     if spec["动作"] != "送审" and actor:
         require(spec["美术方向"]["有人物"] is True, "方向板与出镜不符")

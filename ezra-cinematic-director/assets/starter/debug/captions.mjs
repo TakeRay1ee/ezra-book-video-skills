@@ -34,29 +34,8 @@ export function caption(c,text,time,mark={},y=950,opacity=1,size=68){
  }
  c.restore()
 }
-export function opening(c,o,t){
- if(t<5||!o)return
- const move=curve((t-7.9)/1.6),lift=curve((t-6)/1.2)
- caption(c,o.focus,t-5,o.mark,514-317*lift,curve((t-5)/.46)*(1-curve((t-7.3)/.6)),74)
- function width(s,z,k){set(c,z,k);return c.measureText(s).width}
- c.save()
- const largeSpace=width(o.title,244,20)>1650?5:20
- const size=244*Math.min(1,1650/width(o.title,244,largeSpace))
- const authorSize=54*Math.min(1,1620/width(o.author,54,4))
- let gap=width(o.title,49,4)+width(' · ',41,3)+width(o.author,41,3)>1300?1:3
- const tw=width(o.title,49,gap),aw=width(o.author,41,gap),dw=width(' · ',41,gap)
- const wrap=tw+aw+dw>1380,fit=Math.min(1,1380/(wrap?Math.max(tw,aw):tw+aw+dw))
- const ax=1824-aw*fit/2,tx=1824-(tw/2+(wrap?0:aw+dw))*fit
- const ay=wrap?151:92,ty=92
- const show=(s,x,y,z,k,alpha,color='#FFFFFF')=>{
-  if(alpha<=0)return
-  set(c,z,k);c.globalAlpha=alpha;c.fillStyle=color;c.fillText(s,x,y)
- }
- // Separate vertical lanes until the two measured text boxes clear one another.
- const lead=curve((t-7.9)/1.15),rise=curve((t-8.38)/1.12)
- show(o.author,lerp(960,ax,lead),lerp(wrap?890-122*lift:635-307*lift,ay,move),lerp(authorSize,41*fit,move),lerp(4,gap*fit,move),curve((t-5.5)/.5))
- show(o.title,lerp(960,tx,move)-(size*tw/49<1920?90:0)*Math.sin(Math.PI*move),
-      lerp(588,ty,wrap?move:rise),lerp(size,49*fit,move),lerp(largeSpace,gap*fit,move),curve((t-6.8)/.5),phase(t-6.8,.6,'#FFF8E8').color)
- if(!wrap)show(' · ',1824-(aw+dw/2)*fit,92,41*fit,gap*fit,curve((t-9.24)/.26))
- c.restore()
+import { opening as bookOpening, titlePlate } from '../captions.mjs'
+export function opening(c,o,t) {
+  titlePlate(c,t,'coast')
+  bookOpening(c,o,t)
 }

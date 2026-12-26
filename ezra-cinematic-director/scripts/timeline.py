@@ -99,12 +99,12 @@ def derive(d):
     o = d.get("opening")
     if o is not None:
         need(
-            n >= 10 * fps
+            n > 11 * fps
             and all(
                 isinstance(o[k], str) and o[k].strip()
                 for k in ["title", "author", "focus"]
             ),
-            "开幕不足十秒或缺必要文字",
+            "需覆盖11秒落角帧并包含必要文字",
         )
         need(
             set(o) <= {"focus", "mark", "author", "title", "badge", "center"}
@@ -112,7 +112,7 @@ def derive(d):
             "开幕需要一个重点词",
         )
         need(
-            o.get("badge", "right") in ("left", "right")
+            o.get("badge", "right") == "right"
             and type(o.get("center", 960)) is int
             and 380 <= o.get("center", 960) <= 1540,
             "开幕位置无效",
@@ -155,9 +155,9 @@ def derive(d):
             "字幕越镜、重叠或区间错误",
         )
         if o:
-            need(e <= 5 * fps or a >= 10 * fps, "阅读句侵入开幕标题区")
-            if a >= 10 * fps and not focus:
-                put(5 * fps, (79 * fps + 5) // 10, o["focus"])
+            need(e <= 5 * fps or a >= 11 * fps, "阅读句侵入开幕标题区")
+            if a >= 11 * fps and not focus:
+                put(5 * fps, 9 * fps, o["focus"])
                 focus = True
         need(
             not set(r)
@@ -193,7 +193,7 @@ def derive(d):
     if o:
         need(any(r["frames"][0] < 5 * fps for r in d["lines"]), "开幕缺关系句")
     if o and not focus:
-        put(5 * fps, (79 * fps + 5) // 10, o["focus"])
+        put(5 * fps, 9 * fps, o["focus"])
     return "".join(blocks).encode("utf-8")
 
 

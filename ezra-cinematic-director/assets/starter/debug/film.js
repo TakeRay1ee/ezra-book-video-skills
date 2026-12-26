@@ -87,5 +87,11 @@ play.onclick=async()=>{
  play.textContent='暂停';tick()
 }
 save.onclick=()=>{const a=document.createElement('a');a.href=canvas.toDataURL();a.download='frame-'+slider.value+'.png';a.click()}
+window.DUR=plan.frames/plan.fps
+window.READY=false
+if(new URLSearchParams(location.search).get('render')==='1'){
+  document.body.replaceChildren(canvas)
+  canvas.style.cssText='display:block;width:100vw;height:100vh'
+}
 window.plan=plan;window.render=t=>{stop();render(t)}
-document.fonts.load(font(68),'文字').then(()=>document.fonts.ready).then(()=>{render(0);window.ready=true})
+document.fonts.load(font(68),'文字').then(()=>document.fonts.ready).then(()=>{render(0);window.READY=window.ready=true})

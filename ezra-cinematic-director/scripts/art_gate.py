@@ -129,13 +129,13 @@ def check_art(root, row, m, mode, note):
     need(row["冻结文字sha256"] == text_digest(t), "冻结文字、署名或阅读时序不一致")
     if scope == "开幕" or (row["书籍"] and scope in ("样片", "整片", "C01")):
         need(
-            t.get("opening") and start == 0 and m["frames"] >= 10 * m["fps"],
+            t.get("opening") and start == 0 and m["frames"] > 11 * m["fps"],
             "书籍开幕缺失",
         )
-        if m["frames"] > 10 * m["fps"]:
+        if scope != "开幕" or t["frames"] > 11 * t["fps"] + 1:
             need(
-                any(x["frames"][0] == 10 * m["fps"] for x in t["lines"]),
-                "第十秒缺正文首句",
+                any(x["frames"][0] == 11 * m["fps"] for x in t["lines"]),
+                "第11秒缺正文首句",
             )
     if scope == "整片":
         need(start == 0 and m["frames"] == t["frames"], "整片未覆盖完整时间轴")

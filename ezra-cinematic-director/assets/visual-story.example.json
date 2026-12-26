@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "project_id": "synthetic-example",
+  "version": "v1",
+  "shots": [
+    {
+      "id": "S01",
+      "beat_id": "B01",
+      "mode": "environment",
+      "new_information": "远方住宅与离家者的距离",
+      "before": "门内灯亮",
+      "change": "门慢慢关上，光窄至一道",
+      "after": "门关上，只剩远处轮廓",
+      "choice_reason": "空间距离比站立人物更能表现隔绝",
+      "evidence_kind": "visual_metaphor",
+      "source_ids": [
+        "E01"
+      ],
+      "visible_characters": [],
+      "signature": "远景/门与窗光",
+      "motion": "门扇与光束状态改变",
+      "transition": "门影接下一镜"
+    },
+    {
+      "id": "S02",
+      "beat_id": "B02",
+      "mode": "object",
+      "new_information": "决定离开",
+      "before": "信封放在桌面",
+      "change": "窗外风吹起信封角",
+      "after": "信封半开，署名露出",
+      "choice_reason": "关键物件揭露新事实",
+      "evidence_kind": "inference",
+      "source_ids": [
+        "E02"
+      ],
+      "visible_characters": [],
+      "signature": "近景/桌与信",
+      "motion": "信封角随风抬起",
+      "transition": "纸色匹配"
+    },
+    {
+      "id": "S03",
+      "beat_id": "B03",
+      "mode": "character",
+      "new_information": "人物承认自己的选择",
+      "before": "独坐",
+      "change": "将信拿起后放下，手离开桌面",
+      "after": "起身走出画面",
+      "choice_reason": "动作与选择不可由物件单独表达",
+      "evidence_kind": "original",
+      "source_ids": [
+        "E03"
+      ],
+      "visible_characters": [
+        "C01"
+      ],
+      "signature": "中景/人物与桌",
+      "motion": "坐起、放信、重心转移、离开",
+      "transition": "空座位留白"
+    }
+  ]
+}

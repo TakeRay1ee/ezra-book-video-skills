@@ -1,13 +1,17 @@
+import { coast } from './coast.mjs'
 import plan from './timeline.json'
 import art from './visual-plan.json'
-import { typeset, font } from './captions.mjs'
+import { typeset, font, titlePlate } from './captions.mjs'
 import { tools, seed } from './materials.mjs'
 import { camera, protect } from './camera.mjs'
+import { proceduralPlates, paintLayer } from './painterly.mjs'
+import { transitionAt, createTransitions } from './transitions.mjs'
 import { mount } from './workbench.mjs'
 const canvas = document.querySelector('canvas'),
   c = canvas.getContext('2d')
 const layers = ['far', 'mid', 'people', 'near', 'light']
 const cache = new Map()
+let paper
 const lookup = (rows, id) => {
   const v = rows.find((r) => r.id === id)
   if (!v) throw Error('资产缺失 ' + id)
@@ -34,7 +38,8 @@ async function boot() {
     { orbit } = await import('./concept.mjs')
   await Promise.all(['serif', 'sans'].map((v) => document.fonts.load(font(68, v), '文字')))
   await document.fonts.ready
-  function render(seconds, { layer = '', noText = false, omit = '' } = {}) {
+  const effect=createTransitions((w,h)=>{const x=document.createElement('canvas');x.width=w;x.height=h;return x})
+  function baseRender(seconds, { layer = '', noText = false, omit = '' } = {}) {
     const f = Math.max(0, Math.min(plan.frames - 1, Math.round(seconds * plan.fps)))
     const shot = plan.shots.find((r) => r.start <= f && r.end > f),
       v = lookup(art.shots, shot.id),
@@ -53,6 +58,12 @@ async function boot() {
       if (l === omit) continue
       if (layer && l !== layer) continue
       c.save()
+      if (s.asset==='coast') {
+        coast(c,s.set,l,t)
+        if (['far','mid','near'].includes(l)) visible.push(s.layers[['far','mid','near'].indexOf(l)])
+        c.restore()
+        continue
+      }
       if (l !== 'light') camera(c, l, progress)
       if (l === 'light') lighting(t, s)
       else if (l === 'people') {
@@ -96,6 +107,10 @@ async function boot() {
             ctx.scale(2, 2)
             ctx.translate(32, 0)
             landscape(ctx, s, l)
+            if (art.visualStyle?.painterly) {
+              paper ??= proceduralPlates(buf.width,buf.height)
+              paintLayer(ctx,paper)
+            }
             cache.set(key, buf)
           }
           c.drawImage(cache.get(key), -32, 0, 1024, 540)
@@ -105,6 +120,7 @@ async function boot() {
       c.restore()
     }
     c.restore()
+    if (plan.opening && !layer) titlePlate(c,t,s.asset)
     const boxes = layer || noText ? [] : typeset(c, plan, f)
     const subjectHeight = v.costumes.length
       ? Math.min(1, ((v.poses?.[0] ?? v.pose)[2] * 410) / 540)
@@ -121,6 +137,23 @@ async function boot() {
       subjectHeight,
     }
   }
+  function render(seconds,opts={}) {
+    const f=Math.max(0,Math.min(plan.frames-1,Math.round(seconds*plan.fps)))
+    const tr=transitionAt(art.transitions,plan.shots,f)
+    if(!tr || opts.layer || opts.omit) return baseRender(seconds,opts)
+    const ag=effect.A.getContext('2d'),bg=effect.B.getContext('2d')
+    const old=baseRender((tr.start-1)/plan.fps,{noText:true})
+    effect.clear(ag);ag.drawImage(canvas,0,0)
+    const now=baseRender(seconds,{noText:true})
+    effect.clear(bg);bg.drawImage(canvas,0,0)
+    if(tr.progress===0) baseRender((tr.start-1)/plan.fps,{noText:true})
+    else if(tr.progress!==1) effect.apply(c,tr)
+    // Only the main timeline owns text; outgoing/incoming backgrounds are silent plates.
+    now.boxes=opts.noText?[]:typeset(c,plan,f)
+    if(tr.progress<1) for(const [k,v] of Object.entries(old.regions)) now.regions['outgoing.'+k]=v
+    now.transition={id:tr.id,kind:tr.kind,progress:tr.progress,motif:tr.motif}
+    return now
+  }
   window.plan = plan
   window.art = art
   window.sourceDigests = SOURCE_DIGESTS
@@ -128,11 +161,11 @@ async function boot() {
   // Compare the actual composite with each layer removed. Only sampled midpoints are measured.
   window.layerCoverage = (sec) => {
     const pixels = () => new Uint32Array(c.getImageData(0, 0, 1920, 1080).data.buffer)
-    render(sec, { noText: true })
+    baseRender(sec, { noText: true })
     const full = pixels()
     const counts = {}
     for (const omit of layers) {
-      render(sec, { noText: true, omit })
+      baseRender(sec, { noText: true, omit })
       const partial = pixels()
       let changed = 0
       for (let i = 0; i < full.length; i++) if (partial[i] !== full[i]) changed++
@@ -140,13 +173,21 @@ async function boot() {
     }
     return counts
   }
-  const ui = mount(canvas, plan, art, render)
-  window.render = (sec) => {
-    ui.stop()
-    return render(sec)
+  const capture = new URLSearchParams(location.search).get('render') === '1'
+  if (capture) {
+    document.body.replaceChildren(canvas)
+    document.body.style.cssText='display:block;margin:0;padding:0;max-width:none;overflow:hidden'
+    canvas.style.cssText='display:block;width:100vw;height:100vh;max-width:none'
+  }
+  const ui = capture ? null : mount(canvas, plan, art, render)
+  window.DUR=plan.frames/plan.fps
+  window.RENDER_CONTEXT = true
+  window.render = (sec, context) => {
+    ui?.stop()
+    return render(context?.frameTime ?? sec)
   }
   window.render(0)
-  window.ready = true
+  window.READY = window.ready = true
 }
 boot().catch((e) => {
   document.querySelector('output').textContent = e.message

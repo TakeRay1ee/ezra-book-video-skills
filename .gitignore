@@ -4,3 +4,11 @@ __pycache__/
 *.pyc
 /ezra-cinematic-director/assets/ink-wash/preview.png
 /ezra-cinematic-director/assets/ink-wash/preview.mp4
+*.sqlite*
+.env*
+*.log
+handoff.json
+*.mp4
+*.m4a
+*.wav
+*.zip

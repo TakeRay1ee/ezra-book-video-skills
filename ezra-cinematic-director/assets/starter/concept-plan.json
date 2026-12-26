@@ -27,7 +27,32 @@
     {
       "id": "renderer",
       "file": "film.js",
-      "sha256": "a217db4a781884136425741bc44cd0e1266e3516dc3475b626a44632ee6035bf"
+      "sha256": "f20689a8297ee59e876c62b5a8ad4cf51169368edebfe0b0e61aa4536ca79a37"
+    },
+    {
+      "id": "anatomy",
+      "file": "anatomy.mjs",
+      "sha256": "af99952e5d4d06662fa342cbe9d6211f78d28399298dee384da518e55abbec8c"
+    },
+    {
+      "id": "painterly",
+      "file": "painterly.mjs",
+      "sha256": "87d0a9ab82afae978b7370825a5ebb8be0f072feeb102cf3c2dcd3c85a7defb1"
+    },
+    {
+      "id": "fusion",
+      "file": "../ink-wash/fusion.mjs",
+      "sha256": "9900de0d6cb27f2df1cd4b6d24ccff196b4990ffb925a756ec62025d1f11da42"
+    },
+    {
+      "id": "transitions",
+      "file": "transitions.mjs",
+      "sha256": "1ed630128bb2acca776f57a4948bf21b52556f28d1c574a36bb960e00fd46309"
+    },
+    {
+      "id": "workbench",
+      "file": "workbench.mjs",
+      "sha256": "04a1cd1e88d9cca0256dfc6185bdeed806028591e71f4ffb28b287152219e4c8"
     }
   ],
   "characters": [],

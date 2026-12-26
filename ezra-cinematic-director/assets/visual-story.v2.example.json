@@ -1,0 +1,128 @@
+{
+  "schema_version": 2,
+  "project_id": "synthetic-example",
+  "version": "v2",
+  "shots": [
+    {
+      "id": "S01",
+      "beat_id": "B01",
+      "mode": "environment",
+      "new_information": "远方住宅与离家者的距离",
+      "before": "门内灯亮",
+      "change": "门慢慢关上，光窄至一道",
+      "after": "门关上，只剩远处轮廓",
+      "choice_reason": "空间距离比站立人物更能表现隔绝",
+      "evidence_kind": "visual_metaphor",
+      "source_ids": [
+        "E01"
+      ],
+      "visible_characters": [],
+      "signature": "远景/门与窗光",
+      "motion": "门扇与光束状态改变",
+      "transition": "门影接下一镜",
+      "scene_design": {
+        "setting": "远方住宅的过道",
+        "viewpoint": "远景平视",
+        "focus": "即将关合的门",
+        "foreground": "墙面与门框",
+        "midground": "木门及光隙",
+        "background": "朦胧住宅窗",
+        "light": "暖室内光向冷过道",
+        "palette": "灰蓝与暖金",
+        "composition_id": "K01",
+        "variation": "开场建立远离住宅"
+      },
+      "audience_before": "还可能有人开门",
+      "discovery": "灯缝消失，距离没有缩短",
+      "caption_cue": "门合上后留白，让观众等片刻",
+      "cut_reason": "光线收窄时切近，找门内留下的物件",
+      "material_light": "门扇遮去侧光，磨损的木边最后一线亮起"
+    },
+    {
+      "id": "S02",
+      "beat_id": "B02",
+      "mode": "object",
+      "new_information": "决定离开",
+      "before": "信封放在桌面",
+      "change": "窗外风吹起信封角",
+      "after": "信封半开，署名露出",
+      "choice_reason": "关键物件揭露新事实",
+      "evidence_kind": "inference",
+      "source_ids": [
+        "E02"
+      ],
+      "visible_characters": [],
+      "signature": "近景/桌与信",
+      "motion": "信封角随风抬起",
+      "transition": "纸色匹配",
+      "scene_design": {
+        "setting": "信桌",
+        "viewpoint": "斜俯近景",
+        "focus": "半开的信封",
+        "foreground": "桌缘纤维",
+        "midground": "信封及盖印",
+        "background": "虚化台灯",
+        "light": "窗侧日光",
+        "palette": "象牙白与灰绿",
+        "composition_id": "K02",
+        "variation": "由门的距离切到信件决定"
+      },
+      "audience_before": "信也许已经寄出",
+      "discovery": "未封的信口露出署名",
+      "caption_cue": "先露署名，关系信息稍后补",
+      "cut_reason": "折痕停在署名上再切，交代持信人",
+      "material_light": "薄纸背光透出纤维，压折处留下窄阴影"
+    },
+    {
+      "id": "S03",
+      "beat_id": "B03",
+      "mode": "character",
+      "new_information": "人物承认自己的选择",
+      "before": "独坐",
+      "change": "将信拿起后放下，手离开桌面",
+      "after": "起身走出画面",
+      "choice_reason": "动作与选择不可由物件单独表达",
+      "evidence_kind": "original",
+      "source_ids": [
+        "E03"
+      ],
+      "visible_characters": [
+        "C01"
+      ],
+      "signature": "中景/人物与桌",
+      "motion": "坐起、放信、重心转移、离开",
+      "transition": "空座位留白",
+      "scene_design": {
+        "setting": "住宅内室",
+        "viewpoint": "侧面中景",
+        "focus": "离座和伸手收信",
+        "foreground": "椅背",
+        "midground": "人物与桌",
+        "background": "书架及窗",
+        "light": "暖斜射光与冷反光",
+        "palette": "酒红和灰蓝",
+        "composition_id": "K03",
+        "variation": "从物证转向必须可见的选择"
+      },
+      "non_character_alternative": "只展示空椅与留下的信，无法表达本人主动选择",
+      "character_necessity": "必须看出本人拿信、停顿后离席的主动动作",
+      "audience_before": "她还会把信收好",
+      "discovery": "信留在原处，人先走了",
+      "caption_cue": "手离开纸面后再出现姓名",
+      "cut_reason": "留到椅背不再晃动，让离开成为结果",
+      "material_light": "袖口离开信纸时投影收回，桌面漫反光留下纸边"
+    }
+  ],
+  "people": [
+    {
+      "id": "C01",
+      "name": "林女士",
+      "aliases": [],
+      "color": "#FFDB9F",
+      "source_ids": [
+        "E03"
+      ]
+    }
+  ],
+  "direction_version": 1
+}

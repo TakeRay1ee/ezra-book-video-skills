@@ -62,9 +62,31 @@ def validate(plan, timeline, base):
     for a in assets.values():
         p = (base / a["file"]).resolve(strict=True)
         need(
-            p.is_relative_to(base.resolve()) and digest(p) == a["sha256"],
+            (p.is_relative_to(base.resolve()) or (a["file"] == "../ink-wash/fusion.mjs" and p == base.resolve().parent / "ink-wash/fusion.mjs")) and digest(p) == a["sha256"],
             "源资产变化 " + a["id"],
         )
+    if "visualStyle" in plan:
+        style = plan["visualStyle"]
+        fields(style, "medium", "identity", "depth", "lighting")
+        need(type(style["painterly"]) is bool, "painterly 需要布尔值")
+        need(strings(style["negative"]) and style["negative"], "缺负面约束")
+        need(strings(style["materials"]) and style["materials"], "缺局部材质类别")
+    trans = unique(plan.get("transitions", []), "from", "to", "kind", "motif", "reason")
+    seq = timeline["shots"]
+    by_shot = {r["id"]:i for i,r in enumerate(seq)}
+    seen = set()
+    for tr in trans.values():
+        need(tr["kind"] in ("floral", "watercolor", "curtain"), "未知艺术转场")
+        need(tr["to"] in by_shot and tr["from"] in by_shot, "未知转场镜号")
+        i = by_shot[tr["to"]]
+        need(i > 0 and seq[i-1]["id"] == tr["from"] and tr["to"] not in seen, "转场必须相邻且不重复")
+        seen.add(tr["to"])
+        n = tr["frames"]
+        need(type(n) is int and 2 <= n <= min(3*timeline["fps"],seq[i]["end"]-seq[i]["start"]), "转场持续帧数无效")
+        need(not timeline.get("opening") or seq[i]["start"] >= 11*timeline["fps"], "转场不得打断题名归位")
+        need(strings(tr["palette"]) and len(tr["palette"]) == 3 and all(map(color,tr["palette"])), "转场三色板无效")
+        if "origin" in tr:
+            need(type(tr["origin"]) is list and len(tr["origin"]) == 2 and all(type(v) in (int,float) and 0 <= v <= 1 for v in tr["origin"]), "水彩起点无效")
     people = unique(
         plan["characters"],
         "identity",
@@ -146,6 +168,10 @@ def validate(plan, timeline, base):
             )
         if chars:
             need(r["protect"] or present(r.get("exception")), "缺角色保护区或画外说明")
+    story_file = base / "visual-story.json"
+    if story_file.is_file():
+        from check_visual_story import validate as validate_visual_story
+        validate_visual_story(load(story_file), timeline, plan)
     return shots, scenes, wear
 
 
@@ -162,6 +188,9 @@ def intervals(timeline, shots, start, n):
         s = shots[sh["id"]]
         mid = (a + b - 1) // 2
         keys = sorted({a, mid, b - 1, *[f for f in s["keys"] if a <= f < b]})
+        if timeline.get("opening"):
+            fps=timeline["fps"]
+            keys=sorted(set(keys)|{k for k in (9*fps-1,9*fps,10*fps,10*fps+fps//2,11*fps-1,11*fps,11*fps+1) if a<=k<b})
         yield {
             "id": sh["id"],
             "scene": s["scene"],
@@ -205,14 +234,35 @@ def expected_text(t):
             u = r["second"]
             add(u["start"] + 1, e, r["id"] + ".2", u["text"])
     if o := t.get("opening"):
-        for k, tenths in [("focus", 50), ("author", 55), ("title", 68)]:
-            add(
-                tenths * t["fps"] // 10 + 1,
-                (79 * t["fps"] + 9) // 10 if k == "focus" else t["frames"],
-                k,
-                o[k],
-            )
+        fps=t["fps"]
+        add(5*fps+1,9*fps,"focus",o["focus"])
+        for k in ("title","author"):
+            add(9*fps,t["frames"],k,o[k])
     return text
+
+
+def credit_issue(frame, fps, boxes):
+    """Measure ink in 1920x1080 design coordinates, without trying to score the artwork."""
+    if frame < 9*fps:
+        return None
+    credits = [b for b in boxes if b["id"] in ("title","author")]
+    if len(credits)!=2 or len({b["id"] for b in credits})!=2:
+        return "书名或作者缺失、重影"
+    u=.5-.5*math.cos(math.pi*min(1,max(0,frame/fps-10)))
+    for b in credits:
+        l,y,r,h=rect(b["box"])
+        title=b["id"]=="title"
+        if b.get("opacity")!=1:
+            return "题名透明度不足或未测"
+        if frame<=10*fps:
+            if abs((l+r)/2-960)>65 or r-l<(min(1200,290*len(b["text"])) if title else min(900,100*len(b["text"]))):
+                return "全屏题名过小或偏移"
+        if frame>=11*fps and (l<940 or not 1740<=r<=1872 or h>210):
+            return "右上角标未落稳"
+        target=(425 if title else 802)*(1-u)+(76 if title else 145)*u
+        if abs((y+h)/2-target)>max(38,(h-y)*.24):
+            return "题名缩移偏离连续路径"
+    return None
 
 
 def analyze(t, plan, base, start, n, trace=None):
@@ -262,6 +312,8 @@ def analyze(t, plan, base, start, n, trace=None):
         "测量帧数或起点错误",
     )
     expected = expected_text(t)
+    transitions = {r["to"]:r for r in plan.get("transitions",[])}
+    shot_start = {r["id"]:r["start"] for r in t["shots"]}
     safe = {}
     for line in t["lines"]:
         safe[line["id"]] = line.get("layout", {}).get("safe", [48, 24, 1872, 1056])
@@ -315,6 +367,16 @@ def analyze(t, plan, base, start, n, trace=None):
                                 "合成中不可见 " + name,
                                 [row["scene"]],
                             )
+            tr = transitions.get(row["id"])
+            progress = f - shot_start[row["id"]]
+            if tr and progress < tr["frames"]:
+                measured = actual.get("transition", {})
+                if (measured.get("id") != tr["id"] or measured.get("kind") != tr["kind"]
+                    or type(measured.get("progress")) not in (int,float)
+                    or not math.isclose(measured["progress"],progress/(tr["frames"]-1),abs_tol=1e-8)):
+                    problem(row,f,"转场实际进度与配置不符")
+            elif actual.get("transition"):
+                problem(row,f,"未配置的转场")
             zones = actual["regions"]
             need(
                 isinstance(zones, dict) and type(actual["boxes"]) is list, "缺测量数据"
@@ -323,6 +385,9 @@ def analyze(t, plan, base, start, n, trace=None):
                 rect(area)
             if set(sh["protect"]) - zones.keys():
                 problem(row, f, "保护区缺测")
+            if t.get("opening"):
+                why=credit_issue(f,t["fps"],actual["boxes"])
+                if why: problem(row,f,why)
             if {b["id"]: b["text"] for b in actual["boxes"]} != expected[f]:
                 problem(row, f, "文字或时序偏离主轴")
             for i, b in enumerate(actual["boxes"]):
@@ -333,6 +398,9 @@ def analyze(t, plan, base, start, n, trace=None):
                 if not (0 <= L <= l < r <= R <= 1920 and 0 <= Y <= y < h <= H <= 1080):
                     problem(row, f, "文字越界 " + b["id"])
                 for k, area in zones.items():
+                    # Opaque credit artwork hides the underlying set and its protection zones.
+                    if b["id"] in ("title","author") and t.get("opening") and 9*t["fps"] <= f <= 10.56*t["fps"]:
+                        continue
                     if overlaps(b["box"], rect(area)):
                         problem(row, f, b["id"] + " 遮挡 " + k)
                 for q in actual["boxes"][:i]:

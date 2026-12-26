@@ -1,0 +1,149 @@
+{
+  "project_id": "letter-demo",
+  "schema_version": 2,
+  "direction_version": 1,
+  "version": "海港版画-01",
+  "people": [],
+  "shots": [
+    {
+      "id": "SH1",
+      "beat_id": "B1",
+      "mode": "environment",
+      "new_information": "蜡封留在近处，船却已动身",
+      "before": "信在岸边，船在港内",
+      "change": "船沿堤岸移向开阔水面",
+      "after": "船与信的距离拉开",
+      "choice_reason": "让空间变化承担叙事，船越过信封尖角，回看屋内",
+      "evidence_kind": "visual_metaphor",
+      "source_ids": [
+        "原创试绘"
+      ],
+      "visible_characters": [],
+      "signature": "海岸平视信封与桅杆",
+      "motion": "船沿堤岸移向开阔水面",
+      "transition": "船与信的距离拉开",
+      "scene_design": {
+        "setting": "花丛与石台所在空间",
+        "viewpoint": "海岸平视",
+        "focus": "信封与桅杆",
+        "foreground": "花丛与石台",
+        "midground": "信封与桅杆",
+        "background": "港口屋顶和太阳",
+        "light": "逆光与水面金光",
+        "palette": "#fb87b3、#ffcb3e、#203dcd、#087b96",
+        "composition_id": "K1",
+        "variation": "海岸平视"
+      },
+      "audience_before": "她答应过送信",
+      "discovery": "蜡封留在近处，船却已动身",
+      "caption_cue": "信封先露出，随后给出承诺",
+      "cut_reason": "船越过信封尖角，回看屋内",
+      "material_light": "海上暖色倒影被潮纹分开"
+    },
+    {
+      "id": "SH2",
+      "beat_id": "B2",
+      "mode": "object",
+      "new_information": "离港前它仍在桌上",
+      "before": "窗帘挡住一部分海湾",
+      "change": "风掀帘，帆船穿过窗洞",
+      "after": "封口仍然完好",
+      "choice_reason": "让空间变化承担叙事，追随信封上的波纹，切向题名",
+      "evidence_kind": "visual_metaphor",
+      "source_ids": [
+        "原创试绘"
+      ],
+      "visible_characters": [],
+      "signature": "隔窗近观窗下信封",
+      "motion": "风掀帘，帆船穿过窗洞",
+      "transition": "封口仍然完好",
+      "scene_design": {
+        "setting": "陶瓶与花所在空间",
+        "viewpoint": "隔窗近观",
+        "focus": "窗下信封",
+        "foreground": "陶瓶与花",
+        "midground": "窗下信封",
+        "background": "拱窗外的海湾",
+        "light": "拱窗与室内阴影",
+        "palette": "#111945、#ff493b、#fff4d3、#203dcd",
+        "composition_id": "K2",
+        "variation": "隔窗近观"
+      },
+      "audience_before": "信也许已经送出",
+      "discovery": "离港前它仍在桌上",
+      "caption_cue": "让船先动，问题落在右侧暗墙",
+      "cut_reason": "追随信封上的波纹，切向题名",
+      "material_light": "赤色桌面衬出乳白信纸"
+    },
+    {
+      "id": "SH3",
+      "beat_id": "B3",
+      "mode": "environment",
+      "new_information": "潮水与信在画面两端分离",
+      "before": "船还在画面中",
+      "change": "帆船变小，尾浪拉长",
+      "after": "港口只剩信件和航迹",
+      "choice_reason": "让空间变化承担叙事，尾浪的线条接信纸笔迹",
+      "evidence_kind": "visual_metaphor",
+      "source_ids": [
+        "原创试绘"
+      ],
+      "visible_characters": [],
+      "signature": "海平线远眺船与波纹",
+      "motion": "帆船变小，尾浪拉长",
+      "transition": "港口只剩信件和航迹",
+      "scene_design": {
+        "setting": "信封和岩岸所在空间",
+        "viewpoint": "海平线远眺",
+        "focus": "船与波纹",
+        "foreground": "信封和岩岸",
+        "midground": "船与波纹",
+        "background": "紫色远山",
+        "light": "落日与尾浪",
+        "palette": "#203dcd、#ff493b、#54dab8、#111945",
+        "composition_id": "K3",
+        "variation": "海平线远眺"
+      },
+      "audience_before": "她可能赶得上",
+      "discovery": "潮水与信在画面两端分离",
+      "caption_cue": "落角完成后才出正文",
+      "cut_reason": "尾浪的线条接信纸笔迹",
+      "material_light": "背光帆影勾出距离"
+    },
+    {
+      "id": "SH4",
+      "beat_id": "B4",
+      "mode": "object",
+      "new_information": "读信的人变成了她自己",
+      "before": "信纸仍被遮住",
+      "change": "印蜡离开，纸页从信封里抽出",
+      "after": "纸上有一只与开头相似的帆船",
+      "choice_reason": "让空间变化承担叙事，在画中船显露后停住",
+      "evidence_kind": "visual_metaphor",
+      "source_ids": [
+        "原创试绘"
+      ],
+      "visible_characters": [],
+      "signature": "俯视静物信纸和印蜡",
+      "motion": "印蜡离开，纸页从信封里抽出",
+      "transition": "纸上有一只与开头相似的帆船",
+      "scene_design": {
+        "setting": "红花与信角所在空间",
+        "viewpoint": "俯视静物",
+        "focus": "信纸和印蜡",
+        "foreground": "红花与信角",
+        "midground": "信纸和印蜡",
+        "background": "条纹桌布与蓝色形块",
+        "light": "散射光照出蜡封",
+        "palette": "#fb87b3、#203dcd、#ff493b、#111945",
+        "composition_id": "K4",
+        "variation": "俯视静物"
+      },
+      "audience_before": "我们等待信的收件人",
+      "discovery": "读信的人变成了她自己",
+      "caption_cue": "先交代决定，拆开后让图案留白",
+      "cut_reason": "在画中船显露后停住",
+      "material_light": "浅色纸纤维从蓝色铺面凸显"
+    }
+  ]
+}

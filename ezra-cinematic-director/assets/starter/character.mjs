@@ -1,4 +1,6 @@
 import { tools } from './materials.mjs'
+import { atHead } from './anatomy.mjs'
+import { contour } from './painterly.mjs'
 import { outfit, sleeve } from './wardrobe.mjs'
 function portrait(c, tilt) {
   const { path, oval, linear } = tools(c)
@@ -7,6 +9,7 @@ function portrait(c, tilt) {
     'M-23 17 C-17 42 -15 48 -28 58 Q-5 70 18 63 C6 49 7 41 13 29Z',
     linear(-16, 54, 15, 31, '#bd7861', '#ecb48c', '#995248', '#7c443d'),
   )
+  atHead(c, () => {
   c.save()
   c.translate(-6, 27)
   c.rotate(tilt)
@@ -23,9 +26,9 @@ function portrait(c, tilt) {
   oval(-42, 7, 18, 20, linear(-61, 13, -33, -7, '#1f1620', '#482837', '#261c26'), 0.2)
   for (let i = 0; i < 4; i++) path('M-50 ' + (i * 5 - 7) + ' q-13 10 10 18', null, '#a3715866', 1.4)
   path('M-32 -10 Q-45 7 -31 23 M-34 -12 Q-40 3 -27 18', null, '#bf955a', 1.5)
-  path('M0 -17 Q-13 -9 -9 8 Q-5 18 -15 23 Q-9 17 -14 11 Q-19 -2 0 -17', '#39202a')
-  oval(-12, 14, 2, 2, '#fff0b4')
+  contour(c, new Path2D('M-30 14 Q-40 -33 -8 -38 C9 -43 27 -33 27 -12 C28 5 25 21 20 28'), .72)
   c.restore()
+  })
 }
 export function actor(c, w, t, pose, progress) {
   const { path, oval } = tools(c),

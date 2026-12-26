@@ -8,29 +8,49 @@
     "mark": {
       "word": "还在"
     },
-    "center": 1410,
+    "center": 1430,
     "badge": "right"
   },
   "shots": [
     {
       "id": "SH1",
       "start": 0,
-      "end": 150
+      "end": 150,
+      "keys": [
+        35,
+        75,
+        137
+      ]
     },
     {
       "id": "SH2",
       "start": 150,
-      "end": 300
+      "end": 330,
+      "keys": [
+        185,
+        225,
+        287
+      ]
     },
     {
       "id": "SH3",
-      "start": 300,
-      "end": 450
+      "start": 330,
+      "end": 450,
+      "keys": [
+        335,
+        375,
+        437
+      ]
     },
     {
       "id": "SH4",
       "start": 450,
-      "end": 600
+      "end": 600,
+      "keys": [
+        485,
+        525,
+        587
+      ]
     }
   ],
   "lines": [
@@ -45,9 +65,9 @@
         149
       ],
       "layout": {
-        "x": 838,
-        "y": 935,
-        "align": "left",
+        "x": 1020,
+        "y": 982,
+        "align": "center",
         "layer": "body",
         "size": 68,
         "safe": [
@@ -63,8 +83,8 @@
       "shot": "SH3",
       "text": "船走了，她还握着信",
       "frames": [
-        300,
-        311,
+        330,
+        341,
         432,
         449
       ],
@@ -93,9 +113,9 @@
         599
       ],
       "layout": {
-        "x": 1770,
-        "y": 966,
-        "align": "right",
+        "x": 990,
+        "y": 983,
+        "align": "center",
         "layer": "body",
         "size": 68,
         "safe": [

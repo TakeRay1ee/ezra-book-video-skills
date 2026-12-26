@@ -51,6 +51,7 @@ export function mount(canvas, plan, art, render) {
     )
     $('detail').innerText = [
       s.light,
+      ...(data.transition ? ["转场 · "+data.transition.kind+" · "+data.transition.motif+" · "+Math.round(data.transition.progress*100)+"%"] : []),
       v.shot_size,
       ...art.costumes
         .filter((w) => v.costumes.includes(w.id))
@@ -75,6 +76,7 @@ export function mount(canvas, plan, art, render) {
   for (const [name, intervals] of [
     ['镜头', plan.shots.map((s) => [s.start, s.end])],
     ['字幕', plan.lines.map((l) => [l.frames[0], l.frames[3]])],
+    ['转场', (art.transitions??[]).map(r=>{const at=plan.shots.find(s=>s.id===r.to).start;return [at,at+r.frames]})],
     ['姿态', art.shots.flatMap((s) => s.keys.map((k) => [k, k + 2]))],
     ['音轨', audio.src ? [[0, n]] : []],
   ]) {

@@ -1,3 +1,4 @@
+import { coast } from './coast.mjs'
 // Design coordinates 1920 × 1080. All reported rectangles use measured ink bounds.
 export const curve = (x) => 0.5 - 0.5 * Math.cos(Math.PI * Math.max(0, Math.min(1, x)))
 const lerp = (a, b, u) => a + (b - a) * u
@@ -88,59 +89,127 @@ export function caption(
   boxes.push({ id, layer, text, box: box.map((v, i) => (i < 2 ? Math.floor(v) : Math.ceil(v))), safe })
   c.restore()
 }
-export function opening(c, o, t, boxes = []) {
-  if (t < 5 || !o) return
-  const center = o.center ?? 960,
-    right = o.badge !== 'left',
-    u = curve((t - 7.9) / 1.6),
-    lift = curve((t - 6) / 1.2)
-  const width = (s, z, k) => {
+// 这个示例沿用信纸、折痕和海面。换作品时按同片主形重绘底画。
+let plate
+export function titlePlate(c, t, asset) {
+  if (t < 9 || t >= 11) return
+  const u = curve((t - 10.56) / .44)
+  c.save()
+  c.globalAlpha = 1 - u
+  if(asset==='coast'){
+    if(u>0){
+      c.globalAlpha=1
+      c.save()
+      c.scale(2,2)
+      for (const l of ['far','mid','near','light'])coast(c,'wake',l,t)
+      c.restore()
+      c.globalAlpha=1-u
+    }
+    plate ??= Object.assign(document.createElement('canvas'),{width:1920,height:1080})
+    const ctx=plate.getContext('2d')
+    ctx.setTransform(2,0,0,2,0,0)
+    for(const l of ['far','mid','near','light'])coast(ctx,'card',l,t)
+    c.drawImage(plate,0,0)
+    c.restore()
+    return
+  }
+  const sky = c.createRadialGradient(830, 338, 80, 880, 450, 1260)
+  for (const [x, color] of [[0,'#42515c'],[.57,'#213243'],[1,'#170f22']]) sky.addColorStop(x,color)
+  c.fillStyle = sky
+  c.fillRect(0,0,1920,1080)
+  c.globalAlpha *= 1 - u
+  // Fibre and warm light are stable in paper space.
+  const glow=c.createRadialGradient(225,50,0,225,50,940)
+  glow.addColorStop(0,'#df956249')
+  glow.addColorStop(1,'#a5783900')
+  c.fillStyle=glow
+  c.fillRect(0,0,1920,1080)
+  let seed=941
+  const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)
+  for(let i=0;i<17000;i++){
+    c.fillStyle=i%2?'#faeecd14':'#16081e1a'
+    c.fillRect(1920*rand(),1080*rand(),1+rand()*7,.8)
+  }
+  const ink = c.createLinearGradient(0,0,1920,0)
+  ;['#886742','#ddba77','#ffefbf','#c99c64','#745231'].forEach((v,i)=>ink.addColorStop(i/4,v))
+  const stroke = (path,w,color=ink) => {
+    c.lineWidth=w
+    c.strokeStyle=color
+    c.stroke(new Path2D(path))
+  }
+  stroke('M-12 6L960 650L1932 6 M-12 1040L557 386 M1932 1040L1363 386',3,'#e7cf9817')
+  for (let i=0;i<55;i++) {
+    const y=895+i*4
+    stroke('M0 '+y+'q280 '+(40*Math.sin(i*2.3+t*.6))+' 590 0t660 0t680 0',i%4+1,
+      ['#b2ece614','#060b1919','#a4987715'][i%3])
+  }
+  stroke('M66 166Q152 166 152 80H790 M1130 80H1768Q1768 166 1854 166V915Q1768 915 1768 1000H152Q152 915 66 915V166',2)
+  stroke('M890 80h-80 M1030 80h80 M880 666H475 M1040 666H1445 M950 666l10 -6 10 6 -10 6Z',2)
+  for(const side of [-1,1]){
     c.save()
-    style(c, z, k)
-    const w = c.measureText(s).width
+    if(side<0){c.translate(1920,0);c.scale(-1,1)}
+    stroke('M21 417 Q24 25 396 30',2,'#c89354')
+    for(let i=0;i<15;i++){
+      const a=i/15
+      c.save()
+      c.translate(21+6*a+369*a*a,417-784*a+397*a*a)
+      c.rotate(Math.atan2(-784+794*a,6+738*a))
+      for(const flip of [-1,1]){
+        c.save()
+        c.scale(.7+.24*rand(),flip)
+        const leaf=new Path2D('M0 0Q12 -25 49 -24Q31 -1 0 0Z')
+        c.fillStyle=i%3?'#9e714b':'#c19963'
+        c.fill(leaf)
+        stroke('M1 0Q21 -14 48 -24',1.8,'#fce2a3')
+        c.restore()
+      }
+      c.restore()
+    }
+    c.restore()
+  }
+  stroke('M918 57H1002V107H918Z M918 57L960 89L1002 57 M918 107L948 80 M1002 107L972 80',3)
+  c.restore()
+}
+
+export function opening(c, o, t, boxes = []) {
+  if (!o || t < 5) return
+  const width = (text, size, gap) => {
+    c.save()
+    style(c,size,gap)
+    const w=c.measureText(text).width
     c.restore()
     return w
   }
-  const avail = 2 * Math.min(center - 90, 1830 - center)
-  const title = Math.min(208, (171 * avail) / width(o.title, 208, 12))
-  const badge = Math.min(50, (48 * 820) / width(o.title, 50, 3))
-  const author = Math.min(56, (54 * avail) / width(o.author, 56, 4)),
-    small = Math.min(42, (40 * 820) / width(o.author, 42, 3))
-  const focus = Math.min(76, (74 * avail) / width(o.focus, 76, 2))
-  if (Math.min(badge, small, focus, author) < 36 || title < 68) throw Error('标题区太窄，请重新排版')
-  caption(
-    c,
-    o.focus,
-    t - 5,
-    o.mark,
-    418 - 234 * lift,
-    curve((t - 5) / 0.46) * (1 - curve((t - 7.3) / 0.6)),
-    focus,
-    { x: center },
-    boxes,
-    'focus',
-  )
-  // Keep two distinct lanes from the reading hold to the two-line corner credit.
-  function credit(s, id, z, endSize, space, fromY, toY, start, duration) {
-    const size = lerp(z, endSize, u),
-      spacing = lerp(space, 3, u),
-      w = width(s, size, spacing)
-    const x = lerp(center, right ? 1824 - w / 2 : 96 + w / 2, u)
-    caption(
-      c,
-      s,
-      t - start,
-      null,
-      lerp(fromY, toY, u),
-      curve((t - start) / duration),
-      size,
-      { x, spacing },
-      boxes,
-      id,
-    )
+  if (t < 9) {
+    const x=o.center ?? 960
+    const focus=Math.min(76,74*2*Math.min(x-90,1830-x)/width(o.focus,76,2))
+    if (focus<36) throw Error('中心句太长，请按语义精简')
+    caption(c,o.focus,t-5,o.mark,418,curve((t-5)/.46)*(1-curve((t-8.55)/.45)),focus,{x},boxes,'focus')
+    return
   }
-  credit(o.author, 'author', author, small, 4, 550 - 220 * lift, 69, 5.5, 0.5)
-  credit(o.title, 'title', title, badge, 12, 592, 135, 6.8, 0.5)
+  const u=curve(t-10)
+  if(u>.8){
+    c.save()
+    const backing=c.createLinearGradient(0,0,0,235)
+    backing.addColorStop(0,'#0a0d21cf')
+    backing.addColorStop(1,'#0a0d2100')
+    c.fillStyle=backing
+    c.globalAlpha=curve((u-.8)/.2)
+    c.fillRect(0,0,1920,235)
+    c.restore()
+  }
+  // Scale positive letter spacing with font size so long names keep the same right edge.
+  function credit(text,id,cap,fit,small,y,end) {
+    const full=Math.min(cap,cap*fit/width(text,cap,cap*.055))
+    const badge=Math.min(small,small*820/width(text,small,small*.055))
+    if(full<72 || badge<32) throw Error('长标题或作者超出安全区，需单独设计断行')
+    const size=lerp(full,badge,u), spacing=size*.055
+    const x=lerp(960,1824-width(text,size,spacing)/2,u)
+    caption(c,text,t-9,null,lerp(y,end,u),1,size,{x,spacing,layer:'credit'},boxes,id)
+    Object.assign(boxes.at(-1),{size,opacity:1})
+  }
+  credit(o.title,'title',392,1580,50,425,76)
+  credit(o.author,'author',145,1310,42,802,145)
 }
 export function typeset(c, plan, f) {
   const boxes = [],

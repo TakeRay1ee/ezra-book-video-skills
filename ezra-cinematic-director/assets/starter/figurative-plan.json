@@ -1,0 +1,418 @@
+{
+  "schema_version": 2,
+  "version": "试绘 04（视觉共用材质与转场）",
+  "art_direction": "海岸小城的来信 · 暮色绘本",
+  "reference": "原创虚构，未使用外部参考",
+  "assets": [
+    {
+      "id": "character",
+      "file": "character.mjs",
+      "sha256": "46ee981749d712cdb8502056f8241cd89e6480aca168883c4c3477f2efc65a3f"
+    },
+    {
+      "id": "wardrobe",
+      "file": "wardrobe.mjs",
+      "sha256": "87b5894c5e82256b3a30be2dbbceff30fdc5c66383c91414918ca40a8477c191"
+    },
+    {
+      "id": "scenes",
+      "file": "scenes.mjs",
+      "sha256": "4e2ef44161c18be9083de69f44c4e71cb1ae502e895e5a5903f2398cfec6ccd3"
+    },
+    {
+      "id": "materials",
+      "file": "materials.mjs",
+      "sha256": "ad6c65ce89db7cf73a8925d84472aa8f2ef8dd3a6ba69a695922a0aec8393315"
+    },
+    {
+      "id": "camera",
+      "file": "camera.mjs",
+      "sha256": "7143ee0d63b0511b0e29463dead595dcb4247f0aa8d8c42935cc63f17097558f"
+    },
+    {
+      "id": "captions",
+      "file": "captions.mjs",
+      "sha256": "c53e0ee9ae8abc93eb6073a75ebc23e29fbceee82cba0cdff003fb8bea49380c"
+    },
+    {
+      "id": "renderer",
+      "file": "film.js",
+      "sha256": "2e3bc21ea5f33054c8f95ae6c48acd176d8aa84556ae076580993f35987a5fb8"
+    },
+    {
+      "id": "anatomy",
+      "file": "anatomy.mjs",
+      "sha256": "af99952e5d4d06662fa342cbe9d6211f78d28399298dee384da518e55abbec8c"
+    },
+    {
+      "id": "painterly",
+      "file": "painterly.mjs",
+      "sha256": "87d0a9ab82afae978b7370825a5ebb8be0f072feeb102cf3c2dcd3c85a7defb1"
+    },
+    {
+      "id": "fusion",
+      "file": "../ink-wash/fusion.mjs",
+      "sha256": "9900de0d6cb27f2df1cd4b6d24ccff196b4990ffb925a756ec62025d1f11da42"
+    },
+    {
+      "id": "transitions",
+      "file": "transitions.mjs",
+      "sha256": "1ed630128bb2acca776f57a4948bf21b52556f28d1c574a36bb960e00fd46309"
+    },
+    {
+      "id": "workbench",
+      "file": "workbench.mjs",
+      "sha256": "04a1cd1e88d9cca0256dfc6185bdeed806028591e71f4ffb28b287152219e4c8"
+    },
+    {
+      "id": "coast",
+      "file": "coast.mjs",
+      "sha256": "12c1dfee24e192c57195b2d753bbeb67d08b08ae5bcd94aef005c03c05ef0f16"
+    }
+  ],
+  "characters": [
+    {
+      "id": "C1",
+      "identity": "寄信人",
+      "face_profile": "圆润下颌",
+      "body_profile": "窄肩微倾",
+      "hair_family": "侧分低髻",
+      "asset": "character"
+    },
+    {
+      "id": "C2",
+      "identity": "荷官",
+      "face_profile": "长侧面",
+      "body_profile": "宽肩",
+      "hair_family": "短发蓄须",
+      "asset": "character"
+    }
+  ],
+  "costumes": [
+    {
+      "id": "W1",
+      "character": "C1",
+      "scene": "S1",
+      "main": "#963a4a",
+      "accent": "#eac38c",
+      "style": "cloak",
+      "cut": "系扣披肩",
+      "material": "毛呢",
+      "asset": "wardrobe"
+    },
+    {
+      "id": "W2",
+      "character": "C1",
+      "scene": "S2",
+      "main": "#475687",
+      "accent": "#f1d5a7",
+      "style": "silk",
+      "cut": "高领褶袖",
+      "material": "丝绸",
+      "asset": "wardrobe"
+    },
+    {
+      "id": "W3",
+      "character": "C1",
+      "scene": "S3",
+      "main": "#a34f3e",
+      "accent": "#f9e6b7",
+      "style": "jacket",
+      "cut": "翻领短外套",
+      "material": "亚麻",
+      "asset": "wardrobe"
+    },
+    {
+      "id": "W4",
+      "character": "C1",
+      "scene": "S4",
+      "main": "#16706c",
+      "accent": "#eabc87",
+      "style": "velvet",
+      "cut": "露肩礼裙",
+      "material": "丝绒",
+      "asset": "wardrobe"
+    },
+    {
+      "id": "W5",
+      "character": "C2",
+      "scene": "S4",
+      "main": "#201e30",
+      "accent": "#e1caa4",
+      "style": "uniform",
+      "cut": "礼服马甲",
+      "material": "细呢",
+      "asset": "wardrobe"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "S1",
+      "set": "rain",
+      "palette": [
+        "#142632",
+        "#375568",
+        "#8a9da6",
+        "#f7c37b"
+      ],
+      "light": "拱廊暖灯与雨后反光",
+      "details": [
+        "湿石板",
+        "长椅木纹",
+        "铁栏"
+      ],
+      "layers": [
+        "S1-far",
+        "S1-mid",
+        "S1-near"
+      ],
+      "asset": "scenes"
+    },
+    {
+      "id": "S2",
+      "set": "room",
+      "palette": [
+        "#422632",
+        "#8c5040",
+        "#d29664",
+        "#e7b573"
+      ],
+      "light": "梳妆镜侧窗光",
+      "details": [
+        "雕饰镜框",
+        "木屉",
+        "香水瓶"
+      ],
+      "layers": [
+        "S2-far",
+        "S2-mid",
+        "S2-near"
+      ],
+      "asset": "scenes"
+    },
+    {
+      "id": "S3",
+      "set": "bay",
+      "palette": [
+        "#25474b",
+        "#65969a",
+        "#d4daba",
+        "#f4daa2"
+      ],
+      "light": "多云天光",
+      "details": [
+        "花枝",
+        "帆船",
+        "石柱"
+      ],
+      "layers": [
+        "S3-far",
+        "S3-mid",
+        "S3-near"
+      ],
+      "asset": "scenes"
+    },
+    {
+      "id": "S4",
+      "set": "salon",
+      "palette": [
+        "#281c31",
+        "#62324a",
+        "#b96657",
+        "#e9bb7a"
+      ],
+      "light": "黄铜枝灯",
+      "details": [
+        "铜灯",
+        "绒帘",
+        "筹码"
+      ],
+      "layers": [
+        "S4-far",
+        "S4-mid",
+        "S4-near"
+      ],
+      "asset": "scenes"
+    }
+  ],
+  "shots": [
+    {
+      "id": "SH1",
+      "scene": "S1",
+      "costumes": [
+        "W1"
+      ],
+      "shot_size": "wide",
+      "pose": [
+        280,
+        108,
+        1.01
+      ],
+      "props": [
+        "letter"
+      ],
+      "protect": [
+        "face",
+        "hands",
+        "letter"
+      ],
+      "keys": [
+        35,
+        75,
+        137
+      ],
+      "layout": "lower-left"
+    },
+    {
+      "id": "SH2",
+      "scene": "S2",
+      "costumes": [
+        "W2"
+      ],
+      "shot_size": "close",
+      "pose": [
+        208,
+        150,
+        1.72
+      ],
+      "props": [
+        "letter"
+      ],
+      "protect": [
+        "face",
+        "hands",
+        "letter"
+      ],
+      "keys": [
+        185,
+        225,
+        287
+      ],
+      "layout": "title-right"
+    },
+    {
+      "id": "SH3",
+      "scene": "S3",
+      "costumes": [
+        "W3"
+      ],
+      "shot_size": "wide",
+      "pose": [
+        568,
+        96,
+        1.03
+      ],
+      "props": [
+        "letter"
+      ],
+      "protect": [
+        "face",
+        "hands",
+        "letter"
+      ],
+      "keys": [
+        335,
+        375,
+        437
+      ],
+      "layout": "lower-left"
+    },
+    {
+      "id": "SH4",
+      "scene": "S4",
+      "costumes": [
+        "W4",
+        "W5"
+      ],
+      "shot_size": "medium",
+      "pose": [
+        275,
+        136,
+        1.71
+      ],
+      "props": [
+        "letter"
+      ],
+      "protect": [
+        "face",
+        "hands",
+        "letter",
+        "C2.face"
+      ],
+      "keys": [
+        485,
+        525,
+        587
+      ],
+      "poses": [
+        [
+          258,
+          136,
+          1.71
+        ],
+        [
+          666,
+          222,
+          0.92
+        ]
+      ],
+      "layout": "lower-right"
+    }
+  ],
+  "project_id": "letter-demo",
+  "visualStyle": {
+    "painterly": true,
+    "medium": "无五官钢笔水彩，哑光局部材质",
+    "identity": "头颈肩与四肢锚点；每幕衣装独立",
+    "depth": "远处减线，中近景依物件触感",
+    "lighting": "场景真实光源与色板",
+    "materials": [
+      "毛呢",
+      "丝绸",
+      "亚麻",
+      "丝绒"
+    ],
+    "negative": [
+      "写实五官",
+      "塑料光泽",
+      "全画面均匀颗粒",
+      "每帧随机纹理",
+      "跨场同色同衣装无依据",
+      "无叙事意象的转场"
+    ]
+  },
+  "transitions": [
+    {
+      "id": "T1",
+      "from": "SH2",
+      "to": "SH3",
+      "kind": "watercolor",
+      "frames": 48,
+      "motif": "室内窗光延续海面水色",
+      "reason": "从封闭空间过渡至海岸，记忆转向现实",
+      "palette": [
+        "#6e8583",
+        "#c9bd9c",
+        "#e8cb94"
+      ],
+      "origin": [
+        0.78,
+        0.27
+      ]
+    },
+    {
+      "id": "T2",
+      "from": "SH3",
+      "to": "SH4",
+      "kind": "curtain",
+      "frames": 42,
+      "motif": "室内帘影",
+      "reason": "由海岸切入私人室内空间，织物遮挡交代门槛",
+      "palette": [
+        "#301e32",
+        "#815a58",
+        "#b68f75"
+      ]
+    }
+  ]
+}
