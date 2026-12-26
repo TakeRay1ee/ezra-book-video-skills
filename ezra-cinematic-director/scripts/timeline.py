@@ -1,6 +1,7 @@
 """Validate the compact production timeline and derive a single SRT."""
 
 import argparse
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -9,6 +10,44 @@ from pathlib import Path
 def need(test, why):
     if not test:
         raise ValueError(why)
+
+
+def layout(v):
+    need(
+        isinstance(v, dict)
+        and set(v) <= {"x", "y", "align", "size", "spacing", "safe", "theme", "layer"},
+        "未知排版参数",
+    )
+    for k, lo, hi in [
+        ("x", 0, 1920),
+        ("y", 0, 1080),
+        ("size", 36, 240),
+        ("spacing", 0, 36),
+    ]:
+        if k in v:
+            need(type(v[k]) in (float, int) and lo <= v[k] <= hi, "排版数值越界 " + k)
+    for k, choices in [
+        ("align", ("left", "center", "right")),
+        ("theme", ("serif", "sans")),
+        ("layer", ("body", "label", "display")),
+    ]:
+        need(k not in v or v[k] in choices, "排版枚举错误 " + k)
+    if "safe" in v:
+        box = v["safe"]
+        need(
+            isinstance(box, list)
+            and len(box) == 4
+            and all(type(x) is int for x in box),
+            "安全区格式",
+        )
+        l, t, r, b = box
+        need(
+            0 <= l < r <= 1920
+            and 0 <= t < b <= 1080
+            and l <= v.get("x", l) <= r
+            and t <= v.get("y", t) <= b,
+            "安全区越界",
+        )
 
 
 def derive(d):
@@ -68,9 +107,15 @@ def derive(d):
             "开幕不足十秒或缺必要文字",
         )
         need(
-            set(o) <= {"focus", "mark", "author", "title"}
+            set(o) <= {"focus", "mark", "author", "title", "badge", "center"}
             and isinstance(o.get("mark"), dict),
             "开幕需要一个重点词",
+        )
+        need(
+            o.get("badge", "right") in ("left", "right")
+            and type(o.get("center", 960)) is int
+            and 380 <= o.get("center", 960) <= 1540,
+            "开幕位置无效",
         )
         mark(o, o["focus"])
 
@@ -115,9 +160,13 @@ def derive(d):
                 put(5 * fps, (79 * fps + 5) // 10, o["focus"])
                 focus = True
         need(
-            not set(r) - {"id", "shot", "frames", "text", "mark", "y", "second"},
+            not set(r)
+            - {"id", "shot", "frames", "text", "mark", "y", "second", "layout"},
             "不支持的行字段或字号变化",
         )
+        layout(r.get("layout", {}))
+        if "y" in r:
+            layout({"y": r["y"]})
         mark(r, text)
         seen.add(k)
         edge = e
@@ -126,7 +175,7 @@ def derive(d):
             line = second["text"]
             start, full = second["start"], second["full"]
             need(
-                set(second) <= {"text", "start", "full", "mark"}
+                set(second) <= {"text", "start", "full", "mark", "layout"}
                 and type(start) is type(full) is int
                 and a <= start < full < c
                 and isinstance(line, str)
@@ -134,6 +183,7 @@ def derive(d):
                 and not any(x in line for x in "\r\n"),
                 "第二行文字或时序错误",
             )
+            layout(second.get("layout", {}))
             mark(second, line)
             if start > a:
                 put(a, start, text)
@@ -147,15 +197,47 @@ def derive(d):
     return "".join(blocks).encode("utf-8")
 
 
+def text_digest(d):
+    """Preserve literal title, author and every reading interval apart from layout."""
+    opening = d.get("opening")
+    values = [
+        d["fps"],
+        d["frames"],
+        [opening[k] for k in ("title", "author", "focus")] if opening else None,
+    ]
+    for line in d["lines"]:
+        other = line.get("second")
+        values.append(
+            [
+                line["id"],
+                line["text"],
+                line["frames"],
+                [other[k] for k in ("text", "start", "full")] if other else None,
+            ]
+        )
+    return hashlib.sha256(
+        json.dumps(values, ensure_ascii=False, separators=(",", ":")).encode()
+    ).hexdigest()
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("plan", type=Path)
     g = p.add_mutually_exclusive_group()
     g.add_argument("--srt", type=Path)
     g.add_argument("--check", type=Path)
+    p.add_argument(
+        "--text-sha256",
+        help="Compare with a previously approved text and timing digest",
+    )
     a = p.parse_args()
     try:
-        result = derive(json.loads(a.plan.read_text(encoding="utf-8")))
+        data = json.loads(a.plan.read_text(encoding="utf-8"))
+        result = derive(data)
+        h = text_digest(data)
+        if a.text_sha256 is not None:
+            need(h == a.text_sha256, "文案、书名作者或阅读时间发生变化")
+        print("text_sha256", h)
         if a.srt:
             with a.srt.open("xb") as out:
                 out.write(result)

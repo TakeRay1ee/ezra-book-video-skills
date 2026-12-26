@@ -5,7 +5,25 @@
 ## 两个 skill
 
 - **ezra-content-research**（研究）：选题研究、原著事实核对、证据卡（两证一反/替代解释/责任边界）、读者样本（豆瓣双层采样）、视觉证据交接（建筑/服饰发型/物件/光源色温，标注原著明文/同期实物/合理推断）。
-- **ezra-cinematic-director**（导演）：审题（短题/简介/封面/三种拍法）、人物视觉圣经（完整人物设计、发型多样性、人名一律异色）、画面丰富度与动作密度、字幕与动态排版（禁黑底框、重点变色）、质量验收量化闸门、逐章制作与 MP4 交付。
+- **ezra-cinematic-director**（导演）：审题（短题/简介/封面/三种拍法）、无五官人物设计、钢笔水彩与电影光影、逐场服装和分层构图、画面丰富度与动作密度、字幕与动态排版（禁黑底框、重点变色）、质量验收量化闸门、逐章制作与 MP4 交付。
+
+## 人物与画风定稿
+
+![窗前来信定稿](ezra-cinematic-director/assets/ink-wash/reference.jpg)
+
+后续书籍解说沿用《窗前来信》比例修订版。人物不画五官，动作依靠头颈、肩线、手势与物件交代。钢笔线条取自 06，水彩肌理取自 01，电影光影取自 10。详见[人物视觉圣经](ezra-cinematic-director/references/19-人物视觉圣经.md)及[原尺寸定稿](ezra-cinematic-director/assets/ink-wash/approved.png)。
+
+### 复现定稿
+
+用 Node.js 和 npm 在示例目录安装锁定的依赖。测试会比较重绘帧和定稿，检查动作变化与重复渲染的一致性。静帧生成在 preview.png。最后一行可选，需要 FFmpeg，输出 5 秒无字静音预览。
+
+```sh
+cd ezra-cinematic-director/assets/ink-wash
+npm ci
+npm test
+npm run preview
+node render.mjs --film | ffmpeg -f rawvideo -pix_fmt rgba -s 1920x1080 -r 30 -i - -an -c:v libx264 -pix_fmt yuv420p -movflags faststart preview.mp4
+```
 
 ## 流程（0–10）
 

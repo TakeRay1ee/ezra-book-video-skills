@@ -1,0 +1,6 @@
+.DS_Store
+node_modules/
+__pycache__/
+*.pyc
+/ezra-cinematic-director/assets/ink-wash/preview.png
+/ezra-cinematic-director/assets/ink-wash/preview.mp4

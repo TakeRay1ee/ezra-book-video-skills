@@ -1,5 +1,239 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>Ezra · 镜头工作台</title>
-<style>
-*{box-sizing:border-box}body{background:#090e12;color:#fff;font:14px system-ui;display:grid;justify-items:center;align-content:center;gap:16px;margin:0;min-height:100vh}
-canvas,nav{width:min(96vw,155vh,1920px)}canvas{height:auto}nav{display:flex;align-items:center;gap:16px}input{flex:1;accent-color:#d6b88a}button{border:1px solid #536770;color:#f7eddd;background:#16252c;padding:8px 14px;border-radius:4px}output{font-variant-numeric:tabular-nums}
-</style><canvas width="1920" height="1080"></canvas><nav><button>播放</button><input type="range" min="0" value="0" aria-label="帧号"><output></output><button>保存当前帧</button></nav><audio data-src="AUDIO_DATA"></audio><script>/*BUNDLE*/</script></html>
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>
+    Ezra · 逐镜审片
+  </title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #101417;
+      color: #ecede9;
+      font: 14px/1.55 system-ui;
+      margin: 0 auto;
+      padding: 22px 3vw;
+      max-width: 1800px;
+    }
+    nav,
+    header,
+    footer,
+    .row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    header,
+    footer {
+      justify-content: space-between;
+    }
+    header {
+      border-bottom: 1px solid #3b464d;
+      padding-bottom: 14px;
+    }
+    strong {
+      font: 24px Georgia;
+      letter-spacing: 0.08em;
+    }
+    small,
+    label,
+    output {
+      color: #a6b7bb;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 170px minmax(0, 1fr) 205px;
+      gap: 18px;
+      margin: 22px 0;
+    }
+    section {
+      min-width: 0;
+    }
+    aside {
+      background: #191f23;
+      padding: 14px;
+      border-radius: 8px;
+    }
+    summary {
+      cursor: pointer;
+      color: #c7b287;
+      margin-bottom: 10px;
+    }
+    button,
+    select,
+    input {
+      color: inherit;
+      background: #212a2f;
+      border: 1px solid #39464d;
+      border-radius: 5px;
+      font: inherit;
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+    button:hover,
+    button.on,
+    #play {
+      background: #cbb790;
+      color: #15191c;
+    }
+    aside button {
+      display: block;
+      width: 100%;
+      text-align: left;
+      margin: 5px 0;
+    }
+    input[type='range'] {
+      width: 100%;
+      padding: 0;
+      accent-color: #cbb790;
+    }
+    input[type='number'] {
+      width: 76px;
+    }
+    #stage {
+      display: flex;
+      align-items: start;
+      gap: 8px;
+    }
+    #frame {
+      position: relative;
+      width: 100%;
+    }
+    canvas,
+    video {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    video {
+      max-width: 49%;
+    }
+    video:not([src]) {
+      display: none;
+    }
+    #safe {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    i {
+      display: inline-block;
+      width: 30px;
+      height: 20px;
+    }
+    #safe i {
+      position: absolute;
+      border: 1px solid #ffcf6b;
+    }
+    output {
+      font-variant-numeric: tabular-nums;
+    }
+    p {
+      overflow-wrap: anywhere;
+    }
+    nav {
+      margin-top: 14px;
+    }
+    #tracks {
+      display: grid;
+      gap: 4px;
+      margin: 10px 0;
+    }
+    #tracks div {
+      height: 6px;
+      background: #212c34;
+      position: relative;
+    }
+    #tracks i {
+      position: absolute;
+      height: 6px;
+      border-right: 1px solid #101417;
+      background: #b8a076;
+    }
+    #tracks div + div i {
+      background: #648b90;
+    }
+    footer {
+      margin-top: 14px;
+    }
+    input[type='file'] {
+      max-width: 180px;
+      font-size: 12px;
+    }
+    @media (max-width: 950px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+      aside {
+        padding: 9px;
+      }
+      aside button {
+        display: inline-block;
+        width: auto;
+      }
+    }
+  </style>
+  <header>
+    <strong>EZRA　/　审片室</strong><span id="version"></span
+    ><small>本地工作台　·　辅助线不参与渲染</small>
+  </header>
+  <main>
+    <aside>
+      <details open>
+        <summary>场景与镜头</summary>
+        <div id="shots"></div>
+      </details>
+      <details open>
+        <summary>显示图层</summary>
+        <select id="layer">
+          <option value="">合成</option>
+          <option value="far">远景</option>
+          <option value="mid">中景</option>
+          <option value="people">人物与衣装</option>
+          <option value="near">近景</option>
+          <option value="light">光场</option>
+        </select>
+      </details>
+    </aside>
+    <section>
+      <div id="stage">
+        <div id="frame">
+          <canvas width="1920" height="1080"></canvas>
+          <div id="safe"></div>
+        </div>
+        <video muted playsinline></video>
+      </div>
+      <nav>
+        <label><input id="clean" type="checkbox" />无字</label
+        ><label><input id="gray" type="checkbox" />灰度</label
+        ><label><input id="small" type="checkbox" />320px</label
+        ><label><input id="zones" type="checkbox" />保护区</label><button id="snap">保存画布</button>
+        <button id="contact">导出镜头表</button>
+        <button id="export">导出定位记录</button>
+      </nav>
+      <div id="tracks"></div>
+      <input id="seek" type="range" min="0" value="0" aria-label="帧号" />
+      <footer>
+        <div class="row">
+          <button id="prev">−1</button><button id="play">播放</button><button id="next">+1</button
+          ><output></output>
+        </div>
+        <label>跳到秒 <input id="jump" type="number" value="0" step=".1" min="0" /></label>
+      </footer>
+    </section>
+    <aside>
+      <summary>当前镜头</summary>
+      <div id="colors"></div>
+      <p id="detail"></p>
+      <label>同秒比较 · 载入旧版视频<input type="file" id="compare" accept="video/*" /></label>
+      <p>问题定位</p>
+      <label>载入视觉报告<input type="file" id="report" accept=".json" /></label>
+      <div id="flags">未查</div>
+    </aside>
+  </main>
+  <audio data-src="AUDIO_DATA"></audio>
+  <script>
+    /*BUNDLE*/
+  </script>
+</html>

@@ -1,0 +1,22 @@
+<!doctype html><meta charset=utf-8><body><output>启动</output>
+<script>window.onerror=(m)=>document.querySelector('output').textContent=m</script>
+<script src="node_modules/p5/lib/p5.min.js"></script><script src="node_modules/p5.brush/dist/p5.brush.js"></script>
+<script>
+function setup(){
+ pixelDensity(1);createCanvas(1280,720,WEBGL);noLoop()
+ window.plates=[]
+}
+function draw(){
+ const i=plates.length
+ randomSeed(917+i);noiseSeed(5);background(255);brush.noFill();brush.noStroke()
+ if(i===0){
+ for(let j=0;j<72;j++){brush.fill(random(['#37677a','#833f2a','#5d4167','#c38939']),random(38,130));brush.circle(random(-660,660),random(-360,360),random(24,109))}
+ }else{
+ let [type,n,w]=[['',0,0],['cpencil',2200,1.7],['crayon',930,1.7],['charcoal',770,1.6],['marker',610,1.45],['rotring',560,.72]][i]
+ for(let j=0;j<n;j++){let x=random(-730,675),y=random(-400,450),h=random(20,150)
+ brush.set(type,random(['#42312d','#513854','#304d50','#a05533']),w*random(.5,1.6))
+ brush.line(x,y,x+h,y+h*([-1,-.86,.23,-.38,-.61,-.32][i]+random(-.21,.2)))}
+ }
+ requestAnimationFrame(()=>{plates.push(document.querySelector('canvas').toDataURL('image/jpeg',.97));document.querySelector('output').textContent=plates.map(v=>v.length).join(' ');if(i<5)redraw()})
+}
+</script>

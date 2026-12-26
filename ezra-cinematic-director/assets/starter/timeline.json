@@ -1,5 +1,110 @@
 {
-  "fps": 30, "frames": 450, "opening": null,
-  "shots": [{"id":"S01","start":0,"end":450}],
-  "lines": []
+  "fps": 30,
+  "frames": 600,
+  "opening": {
+    "title": "潮汐来信",
+    "author": "原创试绘",
+    "focus": "那封信，为什么还在",
+    "mark": {
+      "word": "还在"
+    },
+    "center": 1410,
+    "badge": "right"
+  },
+  "shots": [
+    {
+      "id": "SH1",
+      "start": 0,
+      "end": 150
+    },
+    {
+      "id": "SH2",
+      "start": 150,
+      "end": 300
+    },
+    {
+      "id": "SH3",
+      "start": 300,
+      "end": 450
+    },
+    {
+      "id": "SH4",
+      "start": 450,
+      "end": 600
+    }
+  ],
+  "lines": [
+    {
+      "id": "G1",
+      "shot": "SH1",
+      "text": "她答应把信交给他",
+      "frames": [
+        0,
+        11,
+        132,
+        149
+      ],
+      "layout": {
+        "x": 838,
+        "y": 935,
+        "align": "left",
+        "layer": "body",
+        "size": 68,
+        "safe": [
+          80,
+          820,
+          1840,
+          1030
+        ]
+      }
+    },
+    {
+      "id": "G3",
+      "shot": "SH3",
+      "text": "船走了，她还握着信",
+      "frames": [
+        300,
+        311,
+        432,
+        449
+      ],
+      "layout": {
+        "x": 172,
+        "y": 932,
+        "align": "left",
+        "layer": "body",
+        "size": 68,
+        "safe": [
+          80,
+          820,
+          1840,
+          1030
+        ]
+      }
+    },
+    {
+      "id": "G4",
+      "shot": "SH4",
+      "text": "这一回，她要自己拆开",
+      "frames": [
+        450,
+        461,
+        582,
+        599
+      ],
+      "layout": {
+        "x": 1770,
+        "y": 966,
+        "align": "right",
+        "layer": "body",
+        "size": 68,
+        "safe": [
+          80,
+          820,
+          1840,
+          1030
+        ]
+      }
+    }
+  ]
 }

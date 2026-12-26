@@ -1,0 +1,75 @@
+{
+  "schema_version": 2,
+  "version": "试绘 01",
+  "art_direction": "引力 · 几何轨迹",
+  "reference": "原创虚构，未使用外部参考",
+  "assets": [
+    {
+      "id": "concept",
+      "file": "concept.mjs",
+      "sha256": "2569f6d22dcf207507cecad43977b5cfc35206b6c5900f05c9dfbd10fa98016b"
+    },
+    {
+      "id": "camera",
+      "file": "camera.mjs",
+      "sha256": "7143ee0d63b0511b0e29463dead595dcb4247f0aa8d8c42935cc63f17097558f"
+    },
+    {
+      "id": "materials",
+      "file": "materials.mjs",
+      "sha256": "ad6c65ce89db7cf73a8925d84472aa8f2ef8dd3a6ba69a695922a0aec8393315"
+    },
+    {
+      "id": "captions",
+      "file": "captions.mjs",
+      "sha256": "6f2a4abd00af1a989ae62cea77b1e9b0ea486ac374eb050b6ca374945cdefb1b"
+    },
+    {
+      "id": "renderer",
+      "file": "film.js",
+      "sha256": "a217db4a781884136425741bc44cd0e1266e3516dc3475b626a44632ee6035bf"
+    }
+  ],
+  "characters": [],
+  "costumes": [],
+  "scenes": [
+    {
+      "id": "S0",
+      "set": "orbit",
+      "palette": [
+        "#203e4a",
+        "#0f192a",
+        "#daa96e"
+      ],
+      "light": "平面图示",
+      "details": [
+        "同心轨道"
+      ],
+      "layers": [
+        "grid",
+        "track",
+        "center"
+      ],
+      "asset": "concept",
+      "exception": "抽象概念以轨迹说明关系"
+    }
+  ],
+  "shots": [
+    {
+      "id": "Q1",
+      "scene": "S0",
+      "costumes": [],
+      "shot_size": "diagram",
+      "props": [
+        "orbit"
+      ],
+      "protect": [],
+      "keys": [
+        25,
+        55,
+        88
+      ]
+    }
+  ],
+  "project_id": "orbit-demo"
+}

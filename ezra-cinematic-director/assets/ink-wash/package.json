@@ -1,0 +1,14 @@
+{
+  "dependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "p5": "^2.4.0",
+    "p5.brush": "^3.3.2"
+  },
+  "name": "ezra-ink-wash",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "preview": "node render.mjs",
+    "test": "node verify.mjs"
+  }
+}

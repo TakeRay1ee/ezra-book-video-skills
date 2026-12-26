@@ -1,0 +1,333 @@
+{
+  "schema_version": 2,
+  "version": "试绘 03",
+  "art_direction": "海岸小城的来信 · 暮色绘本",
+  "reference": "原创虚构，未使用外部参考",
+  "assets": [
+    {
+      "id": "character",
+      "file": "character.mjs",
+      "sha256": "7becd324fe95e52e6845eaa631fce5a1ff819158f5f893ebbeeea4296eed1b19"
+    },
+    {
+      "id": "wardrobe",
+      "file": "wardrobe.mjs",
+      "sha256": "ee0167dabf27424cdfb16f10fc623931468a4b58736eacdc99ba3d94eef86412"
+    },
+    {
+      "id": "scenes",
+      "file": "scenes.mjs",
+      "sha256": "4e2ef44161c18be9083de69f44c4e71cb1ae502e895e5a5903f2398cfec6ccd3"
+    },
+    {
+      "id": "materials",
+      "file": "materials.mjs",
+      "sha256": "ad6c65ce89db7cf73a8925d84472aa8f2ef8dd3a6ba69a695922a0aec8393315"
+    },
+    {
+      "id": "camera",
+      "file": "camera.mjs",
+      "sha256": "7143ee0d63b0511b0e29463dead595dcb4247f0aa8d8c42935cc63f17097558f"
+    },
+    {
+      "id": "captions",
+      "file": "captions.mjs",
+      "sha256": "6f2a4abd00af1a989ae62cea77b1e9b0ea486ac374eb050b6ca374945cdefb1b"
+    },
+    {
+      "id": "renderer",
+      "file": "film.js",
+      "sha256": "a217db4a781884136425741bc44cd0e1266e3516dc3475b626a44632ee6035bf"
+    }
+  ],
+  "characters": [
+    {
+      "id": "C1",
+      "identity": "寄信人",
+      "face_profile": "圆润下颌",
+      "body_profile": "窄肩微倾",
+      "hair_family": "侧分低髻",
+      "asset": "character"
+    },
+    {
+      "id": "C2",
+      "identity": "荷官",
+      "face_profile": "长侧面",
+      "body_profile": "宽肩",
+      "hair_family": "短发蓄须",
+      "asset": "character"
+    }
+  ],
+  "costumes": [
+    {
+      "id": "W1",
+      "character": "C1",
+      "scene": "S1",
+      "main": "#963a4a",
+      "accent": "#eac38c",
+      "style": "cloak",
+      "cut": "系扣披肩",
+      "material": "毛呢",
+      "asset": "wardrobe"
+    },
+    {
+      "id": "W2",
+      "character": "C1",
+      "scene": "S2",
+      "main": "#475687",
+      "accent": "#f1d5a7",
+      "style": "silk",
+      "cut": "高领褶袖",
+      "material": "丝绸",
+      "asset": "wardrobe"
+    },
+    {
+      "id": "W3",
+      "character": "C1",
+      "scene": "S3",
+      "main": "#a34f3e",
+      "accent": "#f9e6b7",
+      "style": "jacket",
+      "cut": "翻领短外套",
+      "material": "亚麻",
+      "asset": "wardrobe"
+    },
+    {
+      "id": "W4",
+      "character": "C1",
+      "scene": "S4",
+      "main": "#16706c",
+      "accent": "#eabc87",
+      "style": "velvet",
+      "cut": "露肩礼裙",
+      "material": "丝绒",
+      "asset": "wardrobe"
+    },
+    {
+      "id": "W5",
+      "character": "C2",
+      "scene": "S4",
+      "main": "#201e30",
+      "accent": "#e1caa4",
+      "style": "uniform",
+      "cut": "礼服马甲",
+      "material": "细呢",
+      "asset": "wardrobe"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "S1",
+      "set": "rain",
+      "palette": [
+        "#142632",
+        "#375568",
+        "#8a9da6",
+        "#f7c37b"
+      ],
+      "light": "拱廊暖灯与雨后反光",
+      "details": [
+        "湿石板",
+        "长椅木纹",
+        "铁栏"
+      ],
+      "layers": [
+        "S1-far",
+        "S1-mid",
+        "S1-near"
+      ],
+      "asset": "scenes"
+    },
+    {
+      "id": "S2",
+      "set": "room",
+      "palette": [
+        "#422632",
+        "#8c5040",
+        "#d29664",
+        "#e7b573"
+      ],
+      "light": "梳妆镜侧窗光",
+      "details": [
+        "雕饰镜框",
+        "木屉",
+        "香水瓶"
+      ],
+      "layers": [
+        "S2-far",
+        "S2-mid",
+        "S2-near"
+      ],
+      "asset": "scenes"
+    },
+    {
+      "id": "S3",
+      "set": "bay",
+      "palette": [
+        "#25474b",
+        "#65969a",
+        "#d4daba",
+        "#f4daa2"
+      ],
+      "light": "多云天光",
+      "details": [
+        "花枝",
+        "帆船",
+        "石柱"
+      ],
+      "layers": [
+        "S3-far",
+        "S3-mid",
+        "S3-near"
+      ],
+      "asset": "scenes"
+    },
+    {
+      "id": "S4",
+      "set": "salon",
+      "palette": [
+        "#281c31",
+        "#62324a",
+        "#b96657",
+        "#e9bb7a"
+      ],
+      "light": "黄铜枝灯",
+      "details": [
+        "铜灯",
+        "绒帘",
+        "筹码"
+      ],
+      "layers": [
+        "S4-far",
+        "S4-mid",
+        "S4-near"
+      ],
+      "asset": "scenes"
+    }
+  ],
+  "shots": [
+    {
+      "id": "SH1",
+      "scene": "S1",
+      "costumes": [
+        "W1"
+      ],
+      "shot_size": "wide",
+      "pose": [
+        280,
+        108,
+        1.01
+      ],
+      "props": [
+        "letter"
+      ],
+      "protect": [
+        "face",
+        "hands",
+        "letter"
+      ],
+      "keys": [
+        35,
+        75,
+        137
+      ],
+      "layout": "lower-left"
+    },
+    {
+      "id": "SH2",
+      "scene": "S2",
+      "costumes": [
+        "W2"
+      ],
+      "shot_size": "close",
+      "pose": [
+        208,
+        150,
+        1.72
+      ],
+      "props": [
+        "letter"
+      ],
+      "protect": [
+        "face",
+        "hands",
+        "letter"
+      ],
+      "keys": [
+        185,
+        225,
+        287
+      ],
+      "layout": "title-right"
+    },
+    {
+      "id": "SH3",
+      "scene": "S3",
+      "costumes": [
+        "W3"
+      ],
+      "shot_size": "wide",
+      "pose": [
+        568,
+        96,
+        1.03
+      ],
+      "props": [
+        "letter"
+      ],
+      "protect": [
+        "face",
+        "hands",
+        "letter"
+      ],
+      "keys": [
+        335,
+        375,
+        437
+      ],
+      "layout": "lower-left"
+    },
+    {
+      "id": "SH4",
+      "scene": "S4",
+      "costumes": [
+        "W4",
+        "W5"
+      ],
+      "shot_size": "medium",
+      "pose": [
+        275,
+        136,
+        1.71
+      ],
+      "props": [
+        "letter"
+      ],
+      "protect": [
+        "face",
+        "hands",
+        "letter",
+        "C2.face"
+      ],
+      "keys": [
+        485,
+        525,
+        587
+      ],
+      "poses": [
+        [
+          258,
+          136,
+          1.71
+        ],
+        [
+          666,
+          222,
+          0.92
+        ]
+      ],
+      "layout": "lower-right"
+    }
+  ],
+  "project_id": "letter-demo"
+}
