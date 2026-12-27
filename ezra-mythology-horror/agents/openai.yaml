@@ -1,0 +1,4 @@
+interface:
+  display_name: "神话微恐怖 · 视觉制作"
+  short_description: "承接 Muse 已确认的神话分镜，按剧情自由开场并制作程序画面"
+  default_prompt: "使用 $ezra-mythology-horror 按已确认的原稿制作神话风格帧，保留原字和发现顺序。"

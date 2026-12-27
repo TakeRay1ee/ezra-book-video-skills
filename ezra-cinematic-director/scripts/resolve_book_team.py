@@ -10,7 +10,7 @@ DIRECT = 'ezra-cinematic-director'
 MYTH = 'ezra-mythology-horror'
 GARDEN = 'motion-showreel'
 NAMES = (WRITE, RESEARCH, DIRECT, MYTH, GARDEN)
-PHASES = ('research','pitch','script','scenes','storyboard','sample','production','review','general','maintenance')
+PHASES = ('research','pitch','script','scenes','storyboard','stills','sample','production','review','general','maintenance')
 
 
 def route(entry, stage, roots=None, standalone=False):
@@ -24,12 +24,12 @@ def route(entry, stage, roots=None, standalone=False):
             roots.append(raw.absolute().parent.parent)
         roots.extend([Path.home()/'.cc-switch/skills',
                       Path(os.getenv('CODEX_HOME',str(Path.home()/'.codex')))/'skills',
-                      Path.home()/'.claude/skills'])
+                      Path.home()/'.dsh/skills'])
     if stage in ('pitch','script','scenes','storyboard'):
         roles={WRITE:'Muse: content and written boards only'}
     elif stage=='research':
         roles={RESEARCH:'research only'}
-    elif stage in ('sample','production','review'):
+    elif stage in ('stills','sample','production','review'):
         roles={MYTH:'free opening and mythology execution'} if name==MYTH else {}
         roles[DIRECT]='visual execution of approved material'
         roles[GARDEN]='render and inspect'

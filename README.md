@@ -1,6 +1,6 @@
-# Ezra 导演 · 程序化影像制作
+# 导演 skill
 
-本仓只负责把确认稿拍出来。立项、选题、研究、屏幕文案、分场剧本、文字分镜和改稿已迁到 [Ezra 编剧 · Muse](https://github.com/TakeRay1ee/ezra-screenwriting)。原仓库地址保留，旧版本可从 Git 历史取回。
+本仓只负责把确认稿拍出来。立项、选题、研究、屏幕文案、分场剧本、文字分镜和改稿已迁到 [Ezra 编剧 · Muse](https://github.com/TakeRay1ee/ezra-muse)。原仓库地址保留，旧版本可从 Git 历史取回。
 
 ## 原来的用法
 
@@ -13,6 +13,19 @@
 - [导演](ezra-cinematic-director/SKILL.md)负责技术镜头、美术、摄影、排字、动作、样片、逐章渲染、验收和交付。书籍第 9 和 10 秒全屏题名，11 秒归至右上。允许无人物、现代艺术、纯环境等[画风](ezra-cinematic-director/references/25-画风选用与动态试色.md)。
 - [神话导演](ezra-mythology-horror/SKILL.md)负责神话微恐怖的制作，自由开场。文案与标题批准由上游记录，风格帧由导演送审。
 - [Garden 工具](motion-showreel/references/ezra-cinema.md)提供网页渲染、技术核验和逐镜取证。技术通过不能代替实际看片，默认待审。程序化绘制、无口播、禁用 AI 生图。
+
+## 默认交 PNG
+
+收到同版确认稿，先核出图范围和已定 UI。按[分层制作](ezra-cinematic-director/references/26-分层制作与调用.md)选空间、材质与光色。复用原场景或写绘制代码，按[静帧接口](ezra-cinematic-director/references/27-静帧出图.md)渲染并实看。只审片时交问题清单，修图不自动推进视频。
+
+下方命令在虚构草稿上试选 SH3，只列指南，不确认或渲染。
+
+```sh
+D=ezra-cinematic-director
+python3 -B "$D/scripts/stills.py" plan "$D/assets/handoff.example.json" --shot SH3 --style paper-lantern --style impasto
+```
+
+`--style` 可重复，按指定短名读取 `$LEMO_LIB/styles/<slug>/STYLE.md`，默认根为 `~/lemo-opuscar`。可只放所需单项，不批量下载。库缺失时列出单项参考地址，已知技法可借 Garden 近似指南。现有 Garden 参考子集和 Lemo 库彼此独立。
 
 ## 快速验证
 

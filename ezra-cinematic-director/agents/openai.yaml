@@ -1,4 +1,4 @@
 interface:
-  display_name: "Ezra 导演 · 生成与验工"
+  display_name: "导演 skill"
   short_description: "承接冻结文案与文字分镜，决定画面怎么拍并完成渲染、审片和交付"
-  default_prompt: "使用 $ezra-cinematic-director 从已确认稿接续制作，文字任务交给编剧。"
+  default_prompt: "使用 $ezra-cinematic-director 沿用确认稿和已定 UI，按请求选镜、制作并复核画面。"

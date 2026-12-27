@@ -49,3 +49,25 @@ class Story(unittest.TestCase):
         self.s["shots"][1]["hold_reason"]="Narrative hesitation"
         self.assertTrue(validate(self.s))
 if __name__=="__main__":unittest.main()
+
+class Installation(unittest.TestCase):
+    def test_harness_discovery_skips_unselected_hosts(self):
+        import os,shutil,subprocess
+        with tempfile.TemporaryDirectory() as t:
+            home=Path(t)
+            script=home/'isolated/director/scripts/resolve_book_team.py'
+            script.parent.mkdir(parents=True)
+            shutil.copyfile(D/'scripts/resolve_book_team.py',script)
+            def run():
+                return subprocess.run([sys.executable,'-B',script,'--entry','ezra-cinematic-director','--stage','script'],
+                    env={'HOME':t,'PATH':os.environ['PATH']},capture_output=True,text=True)
+            for host in ('.claude','.dsh'):
+                folder=home/host/'skills/ezra-screenwriting'
+                folder.mkdir(parents=True)
+                (folder/'SKILL.md').write_text('# fixture')
+                result=run()
+                if host=='.claude':
+                    self.assertEqual(result.returncode,2)
+                else:
+                    self.assertEqual(result.returncode,0)
+                    self.assertIn('/.dsh/skills/',result.stdout)
